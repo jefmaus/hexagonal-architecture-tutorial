@@ -6,15 +6,13 @@ import com.example.orders.application.port.out.OrderRepositoryPort;
 import com.example.orders.domain.model.Money;
 import com.example.orders.domain.model.Order;
 import com.example.orders.domain.model.OrderItem;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 /**
  * [CAPA] Aplicación
  * [ROL]  Servicio de aplicación = implementación del caso de uso {@link CreateOrderUseCase}
- * [PUEDE DEPENDER DE] Dominio + puertos. (Versión híbrida: también @Service/@Transactional de Spring.)
+ * [PUEDE DEPENDER DE] Dominio + puertos. Cero Spring: lo crea {@code UseCaseConfig}.
  *
  * <p>Un servicio de aplicación ORQUESTA, no decide reglas de negocio:</p>
  * <ol>
@@ -23,11 +21,9 @@ import java.util.List;
  *   <li>Usa un puerto de salida para persistir.</li>
  * </ol>
  *
- * <p>Depende de {@link OrderRepositoryPort} (una interfaz), nunca de JPA. Spring inyecta la
- * implementación que haya disponible (JPA o en memoria) sin que esta clase se entere.</p>
+ * <p>Depende de {@link OrderRepositoryPort} (una interfaz), nunca de JPA. {@code UseCaseConfig} le pasa
+ * la implementación que haya disponible (JPA o en memoria) sin que esta clase se entere.</p>
  */
-@Service
-@Transactional
 public class CreateOrderService implements CreateOrderUseCase {
 
     private final OrderRepositoryPort orderRepository;

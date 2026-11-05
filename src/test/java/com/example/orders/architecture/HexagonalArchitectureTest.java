@@ -6,9 +6,6 @@ import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
 import org.springframework.data.repository.Repository;
 
-import static com.tngtech.archunit.base.DescribedPredicate.not;
-import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
-import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAnyPackage;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.simpleNameEndingWith;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
@@ -58,17 +55,14 @@ class HexagonalArchitectureTest {
             .because("el dominio es Java puro: no conoce frameworks, bases de datos ni HTTP");
 
     /**
-     * El "contrato híbrido": la capa de aplicación puede usar de Spring SOLO @Service y @Transactional.
-     * En la rama 'nucleo-puro' esta regla se endurece: cero Spring en la aplicación.
+     * Núcleo PURO: la capa de aplicación no conoce Spring en absoluto.
+     * (En la versión híbrida de 'main' se permitían @Service y @Transactional.)
      */
     @ArchTest
-    static final ArchRule application_only_uses_spring_stereotypes_and_transactions = noClasses()
+    static final ArchRule application_is_framework_free = noClasses()
             .that().resideInAPackage(APPLICATION)
-            .should().dependOnClassesThat(resideInAPackage("org.springframework..")
-                    .and(not(resideInAnyPackage(
-                            "org.springframework.stereotype..",
-                            "org.springframework.transaction.annotation.."))))
-            .because("versión híbrida: de Spring, la aplicación solo puede usar @Service y @Transactional");
+            .should().dependOnClassesThat().resideInAPackage("org.springframework..")
+            .because("núcleo puro: los casos de uso no conocen Spring; los crea y envuelve UseCaseConfig");
 
     @ArchTest
     static final ArchRule application_knows_nothing_about_persistence_or_web = noClasses()

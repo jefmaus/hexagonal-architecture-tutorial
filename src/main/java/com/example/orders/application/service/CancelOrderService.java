@@ -6,16 +6,12 @@ import com.example.orders.application.port.out.OrderRepositoryPort;
 import com.example.orders.domain.exception.OrderNotFoundException;
 import com.example.orders.domain.model.Order;
 import com.example.orders.domain.model.OrderId;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  * [CAPA] Aplicación
  * [ROL]  Servicio de aplicación = implementa {@link CancelOrderUseCase}
- * [PUEDE DEPENDER DE] Dominio + puertos. (Versión híbrida: también @Service/@Transactional de Spring.)
+ * [PUEDE DEPENDER DE] Dominio + puertos. Cero Spring: lo crea {@code UseCaseConfig}.
  */
-@Service
-@Transactional
 public class CancelOrderService implements CancelOrderUseCase {
 
     private final OrderRepositoryPort orderRepository;

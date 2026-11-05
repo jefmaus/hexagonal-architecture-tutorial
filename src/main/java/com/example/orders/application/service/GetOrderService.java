@@ -5,18 +5,14 @@ import com.example.orders.application.port.out.OrderRepositoryPort;
 import com.example.orders.domain.exception.OrderNotFoundException;
 import com.example.orders.domain.model.Order;
 import com.example.orders.domain.model.OrderId;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 /**
  * [CAPA] Aplicación
  * [ROL]  Servicio de aplicación (consultas) = implementa {@link GetOrderUseCase}
- * [PUEDE DEPENDER DE] Dominio + puertos. (Versión híbrida: también @Service/@Transactional de Spring.)
+ * [PUEDE DEPENDER DE] Dominio + puertos. Cero Spring: lo crea {@code UseCaseConfig}.
  */
-@Service
-@Transactional(readOnly = true)
 public class GetOrderService implements GetOrderUseCase {
 
     private final OrderRepositoryPort orderRepository;

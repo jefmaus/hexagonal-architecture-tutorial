@@ -6,20 +6,16 @@ import com.example.orders.application.port.out.OrderRepositoryPort;
 import com.example.orders.domain.exception.OrderNotFoundException;
 import com.example.orders.domain.model.Order;
 import com.example.orders.domain.model.OrderId;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  * [CAPA] Aplicación
  * [ROL]  Servicio de aplicación = implementa {@link ConfirmOrderUseCase}
- * [PUEDE DEPENDER DE] Dominio + puertos. (Versión híbrida: también @Service/@Transactional de Spring.)
+ * [PUEDE DEPENDER DE] Dominio + puertos. Cero Spring: lo crea {@code UseCaseConfig}.
  *
  * <p>El patrón típico de un caso de uso que modifica algo:
  * <b>cargar → pedirle al dominio que cambie → guardar → avisar</b>.
  * Usa DOS puertos de salida (repositorio y notificación): el hexágono tiene varios "enchufes".</p>
  */
-@Service
-@Transactional
 public class ConfirmOrderService implements ConfirmOrderUseCase {
 
     private final OrderRepositoryPort orderRepository;
