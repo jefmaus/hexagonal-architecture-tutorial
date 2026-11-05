@@ -56,9 +56,20 @@ stateDiagram-v2
     [*] --> PENDING : Order.create()
     PENDING --> CONFIRMED : confirm()
     PENDING --> CANCELLED : cancel()
-    CONFIRMED --> CANCELLED : cancel()
+    CONFIRMED --> CANCELLED : cancel() (antes del envío)
     CANCELLED --> [*]
+    note right of CONFIRMED : aceptada, aún no enviada
 ```
+
+**Qué significa cada estado** (y por qué una orden confirmada todavía se puede cancelar):
+
+| Estado | Significado | ¿Qué se puede hacer? |
+|---|---|---|
+| `PENDING` | Recién creada, esperando confirmación | Confirmarla o cancelarla |
+| `CONFIRMED` | Aceptada en firme, pero **todavía no enviada** | Cancelarla, igual que anulas una compra online antes de que salga del almacén |
+| `CANCELLED` | Estado final | Nada: confirmarla o cancelarla otra vez devuelve `409 Conflict` |
+
+Esta regla vive en el dominio, en `OrderStatus.canTransitionTo`. El ejercicio de la [sección 12](#12--receta-cómo-añadir-una-funcionalidad) añade el estado `SHIPPED` (enviada): a partir de ahí la orden **ya no** se podrá cancelar.
 
 **Su finalidad es doble:**
 

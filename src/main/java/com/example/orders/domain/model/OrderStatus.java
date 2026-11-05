@@ -18,11 +18,11 @@ package com.example.orders.domain.model;
  */
 public enum OrderStatus {
 
-    /** Recién creada, esperando confirmación. */
+    /** Recién creada, esperando confirmación. Se puede confirmar o cancelar. */
     PENDING,
-    /** Confirmada por el cliente. */
+    /** Aceptada en firme pero aún no enviada: todavía se puede cancelar. */
     CONFIRMED,
-    /** Cancelada: estado final. */
+    /** Cancelada: estado final, no admite más cambios. */
     CANCELLED;
 
     public boolean canTransitionTo(OrderStatus target) {
