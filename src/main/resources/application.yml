@@ -1,0 +1,33 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Configuración = parte de la INFRAESTRUCTURA.
+#  Nada de lo que hay aquí lo conoce el dominio.
+# ─────────────────────────────────────────────────────────────────────────────
+spring:
+  application:
+    name: hexagonal-orders
+
+  # Adaptador de persistencia JPA → H2 en memoria (cero instalación).
+  # Para PostgreSQL bastaría cambiar url/usuario/driver: el núcleo no se entera.
+  datasource:
+    url: jdbc:h2:mem:ordersdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+  # Consola web de H2: http://localhost:8080/h2-console  (JDBC URL: jdbc:h2:mem:ordersdb, usuario: sa)
+  h2:
+    console:
+      enabled: true
+
+# Swagger UI: http://localhost:8080/swagger-ui.html
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+# Adaptador primario de consola (DemoDataLoader): crea 2 órdenes de ejemplo al arrancar.
+app:
+  demo-data:
+    enabled: true

@@ -1,0 +1,53 @@
+###############################################################################
+#  Peticiones de ejemplo para el ADAPTADOR PRIMARIO REST (OrderController).
+#  Ábrelo con IntelliJ IDEA (HTTP Client) o VS Code (extensión "REST Client").
+#  Arranca antes la app:  ./mvnw spring-boot:run
+###############################################################################
+
+@baseUrl = http://localhost:8080/api/orders
+
+### 1) Listar órdenes (al arrancar, DemoDataLoader ya creó 2)
+GET {{baseUrl}}
+
+### 2) Crear una orden → 201 Created + cabecera Location
+# @name createOrder
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "customerId": "customer-99",
+  "items": [
+    { "productId": "SKU-KB",  "productName": "Teclado mecánico", "quantity": 2, "unitPrice": 45.00 },
+    { "productId": "SKU-USB", "productName": "Hub USB",          "quantity": 1, "unitPrice": 19.90 }
+  ]
+}
+
+### Id de la orden recién creada (sintaxis de VS Code REST Client).
+### En IntelliJ, copia el "id" de la respuesta anterior y pégalo aquí.
+@orderId = {{createOrder.response.body.$.id}}
+
+### 3) Consultar la orden → 200 (status PENDING)
+GET {{baseUrl}}/{{orderId}}
+
+### 4) Confirmar → 200 (status CONFIRMED) + aviso en el log (LoggingOrderNotificationAdapter)
+POST {{baseUrl}}/{{orderId}}/confirm
+
+### 5) Confirmar OTRA VEZ → 409 Conflict (regla del dominio: CONFIRMED → CONFIRMED no está permitido)
+POST {{baseUrl}}/{{orderId}}/confirm
+
+### 6) Cancelar → 200 (status CANCELLED)
+POST {{baseUrl}}/{{orderId}}/cancel
+
+### 7) Orden inexistente → 404 Not Found
+GET {{baseUrl}}/00000000-0000-0000-0000-000000000000
+
+### 8) Datos inválidos → 400 Bad Request con el detalle de cada campo
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "customerId": "",
+  "items": [
+    { "productId": "SKU-1", "productName": "Teclado", "quantity": 0, "unitPrice": -5 }
+  ]
+}
