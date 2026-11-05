@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif">
+  <title>Arquitectura Hexagonal: capas, puertos y adaptadores</title>
+  <style>
+    .ink { fill: #0F172A; }
+    .muted { fill: #475569; }
+    .mono { font-family: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace; }
+    .tag { font-weight: 700; letter-spacing: 1.5px; }
+    .pill { fill: #FFFFFF; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="a-driving" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0891B2"/>
+    </marker>
+    <marker id="a-driven" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="780" rx="24" fill="#FFFFFF"/>
+
+  <!-- Título -->
+  <text x="600" y="46" text-anchor="middle" font-size="26" font-weight="700" class="ink">Arquitectura Hexagonal · Puertos y Adaptadores</text>
+  <text x="600" y="74" text-anchor="middle" font-size="15" class="muted">Alistair Cockburn · idea de 1994, publicada en 2005</text>
+
+  <!-- Cabeceras laterales -->
+  <text x="30" y="102" font-size="13" class="tag" fill="#0891B2">LADO PRIMARIO · DRIVING</text>
+  <text x="30" y="121" font-size="12.5" class="muted">quién USA la aplicación</text>
+  <text x="1170" y="102" text-anchor="end" font-size="13" class="tag" fill="#7C3AED">LADO SECUNDARIO · DRIVEN</text>
+  <text x="1170" y="121" text-anchor="end" font-size="12.5" class="muted">lo que la aplicación USA</text>
+
+  <!-- Hexágonos concéntricos -->
+  <polygon points="220,400 350,110 850,110 980,400 850,690 350,690" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
+  <polygon points="350,400 438,205 762,205 850,400 762,595 438,595" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <polygon points="460,400 510,290 690,290 740,400 690,510 510,510" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+
+  <!-- Anillo exterior: infraestructura -->
+  <text x="600" y="142" text-anchor="middle" font-size="14" class="tag" fill="#334155">INFRAESTRUCTURA · ADAPTADORES</text>
+  <text x="600" y="164" text-anchor="middle" font-size="13" class="ink">Traducen el mundo exterior ⇄ el núcleo</text>
+  <text x="600" y="185" text-anchor="middle" font-size="12" class="muted mono">Spring · HTTP · JPA · Config</text>
+
+  <!-- Anillo medio: aplicación -->
+  <text x="600" y="237" text-anchor="middle" font-size="14" class="tag" fill="#047857">APLICACIÓN · CASOS DE USO + PUERTOS</text>
+  <text x="600" y="259" text-anchor="middle" font-size="12.5" class="ink">Orquesta el dominio · define las interfaces</text>
+
+  <!-- Núcleo: dominio -->
+  <text x="600" y="366" text-anchor="middle" font-size="19" class="tag" fill="#1D4ED8">DOMINIO</text>
+  <text x="600" y="391" text-anchor="middle" font-size="13" class="ink">Entidades · Value Objects · Reglas</text>
+  <text x="600" y="413" text-anchor="middle" font-size="12.5" font-style="italic" fill="#1E3A8A">Java puro, cero frameworks</text>
+  <text x="600" y="442" text-anchor="middle" font-size="12" class="muted">el corazón del negocio</text>
+
+  <!-- Anillo medio, abajo -->
+  <text x="600" y="541" text-anchor="middle" font-size="12.5" class="ink">Puertos = interfaces que el núcleo DEFINE</text>
+  <text x="600" y="561" text-anchor="middle" font-size="12.5" class="ink">y la infraestructura INVOCA o IMPLEMENTA</text>
+
+  <!-- Anillo exterior, abajo -->
+  <text x="600" y="631" text-anchor="middle" font-size="13.5" font-weight="700" class="ink">Regla de dependencia: todo apunta HACIA EL CENTRO</text>
+  <text x="600" y="653" text-anchor="middle" font-size="12.5" class="muted">El núcleo no sabe que existen Spring, la base de datos ni HTTP</text>
+
+  <!-- Puertos (enchufes en la frontera de la aplicación) -->
+  <rect x="385" y="293" width="18" height="18" rx="4" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+  <rect x="385" y="489" width="18" height="18" rx="4" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+  <rect x="797" y="293" width="18" height="18" rx="4" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+  <rect x="797" y="489" width="18" height="18" rx="4" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+
+  <!-- Actores externos -->
+  <g font-size="12.5" class="ink" text-anchor="middle">
+    <rect x="24" y="280" width="110" height="44" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="5 4"/>
+    <text x="79" y="307">Cliente HTTP</text>
+    <rect x="24" y="476" width="110" height="44" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="5 4"/>
+    <text x="79" y="503">Consola · Test</text>
+    <rect x="1066" y="280" width="110" height="44" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="5 4"/>
+    <text x="1121" y="307">Base de datos</text>
+    <rect x="1066" y="476" width="110" height="44" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="5 4"/>
+    <text x="1121" y="503">Correo · Kafka</text>
+  </g>
+
+  <!-- Adaptadores primarios (driving) -->
+  <rect x="176" y="277" width="176" height="50" rx="25" class="pill" stroke="#0891B2"/>
+  <text x="264" y="298" text-anchor="middle" font-size="14" font-weight="700" class="ink">REST Controller</text>
+  <text x="264" y="316" text-anchor="middle" font-size="11.5" class="muted mono">driving adapter</text>
+  <rect x="176" y="473" width="176" height="50" rx="25" class="pill" stroke="#0891B2"/>
+  <text x="264" y="494" text-anchor="middle" font-size="14" font-weight="700" class="ink">CLI · Tests · Kafka</text>
+  <text x="264" y="512" text-anchor="middle" font-size="11.5" class="muted mono">driving adapter</text>
+
+  <!-- Adaptadores secundarios (driven) -->
+  <rect x="848" y="277" width="176" height="50" rx="25" class="pill" stroke="#7C3AED"/>
+  <text x="936" y="298" text-anchor="middle" font-size="14" font-weight="700" class="ink">Repositorio de BD</text>
+  <text x="936" y="316" text-anchor="middle" font-size="11.5" class="muted mono">driven adapter</text>
+  <rect x="848" y="473" width="176" height="50" rx="25" class="pill" stroke="#7C3AED"/>
+  <text x="936" y="494" text-anchor="middle" font-size="14" font-weight="700" class="ink">Email · Mensajería</text>
+  <text x="936" y="512" text-anchor="middle" font-size="11.5" class="muted mono">driven adapter</text>
+
+  <!-- Flechas lado primario: flujo y dependencia van HACIA DENTRO -->
+  <g stroke="#0891B2" stroke-width="2.5" marker-end="url(#a-driving)">
+    <line x1="136" y1="302" x2="172" y2="302"/>
+    <line x1="354" y1="302" x2="381" y2="302"/>
+    <line x1="136" y1="498" x2="172" y2="498"/>
+    <line x1="354" y1="498" x2="381" y2="498"/>
+  </g>
+
+  <!-- Flechas lado secundario: el flujo SALE (sólida) pero la dependencia ENTRA (punteada) -->
+  <g stroke="#7C3AED" stroke-width="2.5">
+    <line x1="817" y1="295" x2="844" y2="295" marker-end="url(#a-driven)"/>
+    <line x1="846" y1="309" x2="819" y2="309" stroke-dasharray="4 3" marker-end="url(#a-driven)"/>
+    <line x1="817" y1="491" x2="844" y2="491" marker-end="url(#a-driven)"/>
+    <line x1="846" y1="505" x2="819" y2="505" stroke-dasharray="4 3" marker-end="url(#a-driven)"/>
+    <line x1="1026" y1="302" x2="1062" y2="302" marker-end="url(#a-driven)"/>
+    <line x1="1026" y1="498" x2="1062" y2="498" marker-end="url(#a-driven)"/>
+  </g>
+
+  <!-- Leyenda -->
+  <g font-size="12.5" class="ink">
+    <line x1="232" y1="726" x2="272" y2="726" stroke="#0891B2" stroke-width="2.5" marker-end="url(#a-driving)"/>
+    <text x="282" y="730">flujo de control</text>
+    <line x1="420" y1="726" x2="460" y2="726" stroke="#7C3AED" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#a-driven)"/>
+    <text x="470" y="730">dependencia de código (implementa)</text>
+    <rect x="740" y="717" width="18" height="18" rx="4" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+    <text x="766" y="730">puerto = interfaz del núcleo</text>
+  </g>
+  <text x="600" y="760" text-anchor="middle" font-size="12.5" class="muted">En el lado driven el flujo SALE, pero la dependencia ENTRA (el adaptador implementa el puerto): eso es la Inversión de Dependencias.</text>
+</svg>
