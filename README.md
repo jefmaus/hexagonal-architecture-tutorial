@@ -503,6 +503,19 @@ Aquí vive **todo lo técnico**. Los adaptadores **traducen** entre el mundo ext
 | [`InMemoryOrderRepositoryAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/inmemory/InMemoryOrderRepositoryAdapter.java) | Adaptador alternativo | **Implementa el mismo puerto** con un `Map`. Perfil `inmemory` y tests. |
 | [`LoggingOrderNotificationAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/notification/LoggingOrderNotificationAdapter.java) | Adaptador de notificación | **Implementa** `OrderNotificationPort` escribiendo en el log (simula un email). |
 
+> **🤔 ¿Por qué los `Response` están en `in` si son una salida?**
+>
+> Porque `in`/`out` **no** indica hacia dónde van los datos. Indica **quién inicia la conversación**:
+>
+> - `adapter/in` (primario, *driving*): el mundo exterior **llama al núcleo**. Un cliente HTTP llama a `OrderController`, que llama a `CreateOrderUseCase`.
+> - `adapter/out` (secundario, *driven*): el núcleo **llama al mundo exterior**. `CreateOrderService` llama a `OrderRepositoryPort`, que implementa `OrderJpaAdapter`.
+>
+> Cada adaptador traduce **en los dos sentidos**. `OrderController` convierte `CreateOrderRequest` → `CreateOrderCommand` a la ida y `Order` → `OrderResponse` a la vuelta: es una sola petición HTTP con su respuesta. Lo mismo pasa con `OrderJpaAdapter`: `save` envía datos a la base de datos y `findById` los trae de vuelta. Si clasificáramos por la dirección de los datos, `OrderJpaMapper.toDomain` tendría que ir a `in`, y partiríamos el adaptador JPA en dos.
+>
+> Además, si `OrderResponse` estuviera en `out`, el controller tendría que importarlo desde `adapter.out` y fallaría la regla `driving_adapters_do_not_know_driven_adapters` de [`HexagonalArchitectureTest`](src/test/java/com/example/orders/architecture/HexagonalArchitectureTest.java) (ver la [sección 10](#10--tests-la-arquitectura-se-vigila-sola)).
+>
+> **Regla práctica:** un DTO pertenece al **adaptador que lo usa**. `CreateOrderRequest` y `OrderResponse` son el contrato de la API REST y viven en `in/web/dto`. `OrderJpaEntity` es el modelo de la base de datos y vive en `out/persistence/jpa`.
+
 **Configuración y arranque:**
 
 | Archivo | Responsabilidad |
@@ -817,7 +830,7 @@ flowchart TD
 | **Caso de uso** | Una acción que el sistema ofrece (`ConfirmOrderUseCase`). Orquesta el dominio. |
 | **Puerto** | Interfaz que define el núcleo para hablar con el exterior. **De entrada:** lo que ofrece. **De salida:** lo que necesita. |
 | **Adaptador** | Implementación concreta que conecta un puerto con una tecnología. **Primario (driving):** invoca el núcleo. **Secundario (driven):** el núcleo lo invoca a través de un puerto. |
-| **Driving / Driven** | *Driving* = el que "conduce" la aplicación (lado izquierdo). *Driven* = lo que la aplicación "conduce" (lado derecho). |
+| **Driving / Driven** | *Driving* = el que "conduce" la aplicación (lado izquierdo, `adapter/in`). *Driven* = lo que la aplicación "conduce" (lado derecho, `adapter/out`). Depende de **quién inicia la llamada**, no de hacia dónde van los datos: por eso `OrderResponse` está en `in`. |
 | **Command** | Objeto de entrada de un caso de uso, independiente del transporte (`CreateOrderCommand`). |
 | **DTO** | Objeto de transferencia del adaptador (JSON de la API). No entra al núcleo. |
 | **Mapper** | Traduce entre modelos de distintas capas (`OrderWebMapper`, `OrderJpaMapper`). |
