@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "7c1e2a10-hexagonal-orders-0001",
+    "name": "Hexagonal Orders API",
+    "description": "Endpoints del OrderController (/api/orders). Ejecuta primero 'Crear orden': guarda el id en la variable orderId.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "orderId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Crear orden",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const body = pm.response.json();",
+              "    pm.collectionVariables.set('orderId', body.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": \"CUST-001\",\n  \"items\": [\n    {\n      \"productId\": \"PROD-1\",\n      \"productName\": \"Teclado mecánico\",\n      \"quantity\": 2,\n      \"unitPrice\": 75.50\n    },\n    {\n      \"productId\": \"PROD-2\",\n      \"productName\": \"Mouse inalámbrico\",\n      \"quantity\": 1,\n      \"unitPrice\": 30.00\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/orders",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar órdenes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener orden por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders", "{{orderId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Confirmar orden",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderId}}/confirm",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders", "{{orderId}}", "confirm"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancelar orden",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderId}}/cancel",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders", "{{orderId}}", "cancel"]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -128,14 +128,6 @@ Confirmar dos veces la misma orden devuelve un `409` en formato estándar [`Prob
  "currentStatus":"CONFIRMED","targetStatus":"CONFIRMED"}
 ```
 
-🔌 **La demo estrella: cambiar de adaptador sin tocar el núcleo.** Arranca con el perfil `inmemory` y las órdenes se guardan en un `Map` en lugar de en la base de datos:
-
-```bash
-./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory
-```
-
-En el log verás: `[PERSISTENCIA] Adaptador activo para OrderRepositoryPort: EN MEMORIA (Map)`. El controller, los casos de uso y el dominio no han cambiado ni una línea.
-
 🧪 **Ejecutar todos los tests** (incluye el guardián de arquitectura):
 
 ```bash
@@ -315,7 +307,6 @@ flowchart LR
 
     subgraph OUT["⚪ Infraestructura · adaptadores secundarios"]
         JPA["OrderJpaAdapter<br/>+ OrderJpaEntity + OrderJpaMapper<br/>+ SpringDataOrderRepository"]
-        MEM["InMemoryOrderRepositoryAdapter"]
         LOG["LoggingOrderNotificationAdapter"]
     end
 
@@ -382,8 +373,7 @@ src/main/java/com/example/orders/
     │   └── out/                             ▶ Adaptadores SECUNDARIOS (driven)
     │       ├── persistence/
     │       │   ├── jpa/ (OrderJpaAdapter, OrderJpaEntity, OrderItemEmbeddable,
-    │       │   │         SpringDataOrderRepository, OrderJpaMapper)
-    │       │   └── inmemory/InMemoryOrderRepositoryAdapter.java
+    │       │         SpringDataOrderRepository, OrderJpaMapper)
     │       └── notification/
     │           └── LoggingOrderNotificationAdapter.java
     └── config/
@@ -440,7 +430,7 @@ Responde a **qué sabe hacer el sistema**. **Orquesta** el dominio, pero no deci
 
 | Clase | Tipo | Responsabilidad | Implementaciones |
 |---|---|---|---|
-| [`OrderRepositoryPort`](src/main/java/com/example/orders/application/port/out/OrderRepositoryPort.java) | Puerto de salida | `save`, `findById`, `findAll`, en lenguaje del dominio | `OrderJpaAdapter`, `InMemoryOrderRepositoryAdapter` |
+| [`OrderRepositoryPort`](src/main/java/com/example/orders/application/port/out/OrderRepositoryPort.java) | Puerto de salida | `save`, `findById`, `findAll`, en lenguaje del dominio | `OrderJpaAdapter` |
 | [`OrderNotificationPort`](src/main/java/com/example/orders/application/port/out/OrderNotificationPort.java) | Puerto de salida | Avisar al cliente de confirmaciones y cancelaciones | `LoggingOrderNotificationAdapter` |
 
 **Servicios (`application.service`)**: implementan los puertos de entrada.
@@ -495,12 +485,11 @@ Aquí vive **todo lo técnico**. Los adaptadores **traducen** entre el mundo ext
 
 | Clase | Tipo | Responsabilidad |
 |---|---|---|
-| [`OrderJpaAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderJpaAdapter.java) | Adaptador de persistencia | **Implementa** `OrderRepositoryPort` con JPA. Activo salvo con el perfil `inmemory`. |
+| [`OrderJpaAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderJpaAdapter.java) | Adaptador de persistencia | **Implementa** `OrderRepositoryPort` con JPA. Único adaptador de persistencia. |
 | [`OrderJpaEntity`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderJpaEntity.java) | Modelo de persistencia | El "molde de la tabla" `orders`. ⚠️ **No** es la entidad de dominio. |
 | [`OrderItemEmbeddable`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderItemEmbeddable.java) | Modelo de persistencia | Fila de `order_items` (`@ElementCollection`). |
 | [`SpringDataOrderRepository`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/SpringDataOrderRepository.java) | Herramienta del adaptador | `JpaRepository` de Spring Data. ⚠️ **No** es el puerto y nunca se inyecta en un servicio. |
 | [`OrderJpaMapper`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderJpaMapper.java) | Mapper | `Order` ⇄ `OrderJpaEntity`: la "aduana" entre dominio y base de datos. |
-| [`InMemoryOrderRepositoryAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/inmemory/InMemoryOrderRepositoryAdapter.java) | Adaptador alternativo | **Implementa el mismo puerto** con un `Map`. Perfil `inmemory` y tests. |
 | [`LoggingOrderNotificationAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/notification/LoggingOrderNotificationAdapter.java) | Adaptador de notificación | **Implementa** `OrderNotificationPort` escribiendo en el log (simula un email). |
 
 > **🤔 ¿Por qué los `Response` están en `in` si son una salida?**
@@ -528,7 +517,6 @@ Un adaptador secundario solo traduce y delega:
 
 ```java
 @Component
-@Profile("!inmemory")
 public class OrderJpaAdapter implements OrderRepositoryPort {
 
     private final SpringDataOrderRepository repository;
@@ -611,11 +599,9 @@ Cada capa se prueba de la forma más barata posible. Esa es una de las grandes v
 | Capa | Test | Cómo | Velocidad |
 |---|---|---|---|
 | 🔵 Dominio | `OrderTest`, `OrderItemTest`, `MoneyTest` | JUnit puro. Sin Spring, sin mocks | ⚡ milisegundos |
-| 🟢 Aplicación | `CreateOrderServiceTest`, `GetOrderServiceTest`, `ConfirmOrderServiceTest`, `CancelOrderServiceTest` | Puertos conectados a `InMemoryOrderRepositoryAdapter` y a un `FakeOrderNotificationAdapter`. Sin Mockito | ⚡ milisegundos |
 | ⚪ Adaptador REST | `OrderControllerTest` | `@WebMvcTest` + `@MockitoBean` de los puertos de entrada | 🚀 segundos |
 | ⚪ Adaptador JPA | `OrderJpaAdapterTest` | `@DataJpaTest` contra H2 real | 🚀 segundos |
 | 🔗 Punta a punta | `OrderFlowIntegrationTest`, `UseCaseTransactionIntegrationTest` | `@SpringBootTest` con todas las capas | 🐢 segundos |
-| 🔌 Intercambio de adaptadores | `InMemoryProfileIntegrationTest` | Perfil `inmemory`: los mismos casos de uso con otro adaptador | 🐢 segundos |
 | 🛡️ Arquitectura | `HexagonalArchitectureTest` | **ArchUnit**: 10 reglas | ⚡ ~1 s |
 
 ### 🛡️ El guardián: `HexagonalArchitectureTest`
@@ -745,7 +731,7 @@ flowchart LR
 3. **Servicio:** crea `application/service/ShipOrderService` copiando el patrón de `ConfirmOrderService`: cargar → `order.ship()` → guardar → avisar.
 4. **Puerto de salida:** añade `notifyOrderShipped(Order)` a `OrderNotificationPort`. El compilador te obligará a implementarlo en `LoggingOrderNotificationAdapter` (y en el fake de los tests).
 5. **Adaptador REST:** en `OrderController` añade `POST /api/orders/{id}/ship` que llame a `ShipOrderUseCase`. `GlobalExceptionHandler` ya traduce los errores.
-6. **Tests:** `ShipOrderServiceTest` con el adaptador en memoria, un caso en `OrderControllerTest` y ejecuta `./mvnw verify`. ArchUnit confirmará que respetaste las capas.
+6. **Tests:** `ShipOrderServiceTest` (con un fake del puerto o con Mockito), un caso en `OrderControllerTest` y ejecuta `./mvnw verify`. ArchUnit confirmará que respetaste las capas.
 
 > ✅ Si en el paso 1 tuviste que tocar algo de Spring, JPA o HTTP… vuelve a empezar 😉
 

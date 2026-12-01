@@ -25,10 +25,22 @@ public enum OrderStatus {
     /** Cancelada: estado final, no admite más cambios. */
     CANCELLED;
 
+    /**
+     * Indica si la orden puede pasar del estado actual ({@code this}) al estado {@code target}.
+     *
+     * <p>No modifica nada: solo devuelve {@code true} o {@code false} según la máquina de estados del negocio.
+     * Quien cambia el estado de verdad es {@code Order}, que consulta este método antes de asignar.</p>
+     *
+     * @param target estado al que se quiere pasar
+     * @return {@code true} si la transición es válida, {@code false} en caso contrario
+     */
     public boolean canTransitionTo(OrderStatus target) {
         return switch (this) {
+            // Desde PENDING se puede confirmar la orden o cancelarla.
             case PENDING -> target == CONFIRMED || target == CANCELLED;
+            // Desde CONFIRMED solo se puede cancelar (aún no se ha enviado).
             case CONFIRMED -> target == CANCELLED;
+            // CANCELLED es un estado final: no admite ninguna transición.
             case CANCELLED -> false;
         };
     }

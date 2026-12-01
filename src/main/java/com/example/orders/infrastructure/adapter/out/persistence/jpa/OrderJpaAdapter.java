@@ -5,7 +5,6 @@ import com.example.orders.domain.model.Order;
 import com.example.orders.domain.model.OrderId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -19,13 +18,8 @@ import java.util.Optional;
  * <p>Es el "enchufe" que conecta el puerto del núcleo con una base de datos real (H2 por JPA).
  * Su trabajo es solo TRADUCIR: dominio → entidad JPA → Spring Data, y de vuelta.
  * No contiene reglas de negocio.</p>
- *
- * <p>Activo en todos los perfiles excepto "inmemory". Con {@code --spring.profiles.active=inmemory}
- * Spring usa {@code InMemoryOrderRepositoryAdapter} en su lugar: mismo puerto, otro adaptador,
- * cero cambios en el núcleo. ¡Esa es la promesa de la arquitectura hexagonal!</p>
  */
 @Component
-@Profile("!inmemory")
 public class OrderJpaAdapter implements OrderRepositoryPort {
 
     private static final Logger log = LoggerFactory.getLogger(OrderJpaAdapter.class);
