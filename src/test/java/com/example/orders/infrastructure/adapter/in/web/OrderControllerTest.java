@@ -20,6 +20,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.Instant;
 import java.util.List;
 
 import static org.hamcrest.Matchers.endsWith;
@@ -64,7 +65,7 @@ class OrderControllerTest {
     @Test
     @DisplayName("POST /api/orders → 201 Created + Location + JSON de la orden")
     void createOrder() throws Exception {
-        Order order = Order.create("customer-1", List.of(new OrderItem("SKU-1", "Teclado", 2, Money.of("10.00"))));
+        Order order = Order.create("customer-1", List.of(new OrderItem("SKU-1", "Teclado", 2, Money.of("10.00"))), Instant.now());
         given(createOrderUseCase.createOrder(any())).willReturn(order);
 
         mockMvc.perform(post("/api/orders").contentType(MediaType.APPLICATION_JSON).content(VALID_REQUEST))

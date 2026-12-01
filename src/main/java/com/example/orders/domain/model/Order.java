@@ -45,15 +45,18 @@ public class Order {
     /**
      * Fábrica para una orden NUEVA.
      * Regla de negocio: debe tener cliente y al menos un ítem. Siempre nace en {@link OrderStatus#PENDING}.
+     *
+     * <p>La fecha de creación la RECIBE (no llama a {@code Instant.now()}): así el dominio no depende
+     * del reloj del sistema y los tests pueden fijar la hora que quieran.</p>
      */
-    public static Order create(String customerId, List<OrderItem> items) {
+    public static Order create(String customerId, List<OrderItem> items, Instant createdAt) {
         if (customerId == null || customerId.isBlank()) {
             throw new DomainException("La orden debe tener un cliente");
         }
         if (items == null || items.isEmpty()) {
             throw new DomainException("La orden debe tener al menos un ítem");
         }
-        return new Order(OrderId.newId(), customerId, items, OrderStatus.PENDING, Instant.now());
+        return new Order(OrderId.newId(), customerId, items, OrderStatus.PENDING, createdAt);
     }
 
     /**

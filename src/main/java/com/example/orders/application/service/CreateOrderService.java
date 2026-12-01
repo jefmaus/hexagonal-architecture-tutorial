@@ -9,6 +9,7 @@ import com.example.orders.domain.model.OrderItem;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Clock;
 import java.util.List;
 
 /**
@@ -31,9 +32,11 @@ import java.util.List;
 public class CreateOrderService implements CreateOrderUseCase {
 
     private final OrderRepositoryPort orderRepository;
+    private final Clock clock;
 
-    public CreateOrderService(OrderRepositoryPort orderRepository) {
+    public CreateOrderService(OrderRepositoryPort orderRepository, Clock clock) {
         this.orderRepository = orderRepository;
+        this.clock = clock;
     }
 
     @Override
@@ -46,7 +49,7 @@ public class CreateOrderService implements CreateOrderUseCase {
                         Money.of(item.unitPrice())))
                 .toList();
 
-        Order order = Order.create(command.customerId(), items);
+        Order order = Order.create(command.customerId(), items, clock.instant());
 
         return orderRepository.save(order);
     }
