@@ -125,4 +125,16 @@ class OrderControllerTest {
                 .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.detail").value("Regla rota"));
     }
+
+    @Test
+    @DisplayName("Error inesperado → 500 genérico, sin filtrar el mensaje interno")
+    void unexpectedError() throws Exception {
+        OrderId id = OrderId.newId();
+        given(getOrderUseCase.getOrder(id)).willThrow(new RuntimeException("secreto interno"));
+
+        mockMvc.perform(get("/api/orders/{id}", id.value()))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.title").value("Error interno"))
+                .andExpect(jsonPath("$.detail").value("Ocurrió un error inesperado"));
+    }
 }

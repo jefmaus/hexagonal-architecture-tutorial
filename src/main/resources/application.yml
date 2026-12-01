@@ -27,6 +27,19 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
 
+# Logs a archivo: logs/orders.log (relativo a la carpeta desde la que se arranca la app).
+# Formato de cada línea:  NIVEL dd/MM/yyyy HH:mm:ss clase - mensaje   (el patrón solo aplica al archivo).
+# Rotación: al llegar a 10 MB se crea otro archivo y se conservan 7 días de historial.
+logging:
+  file:
+    name: logs/orders.log
+  pattern:
+    file: "%-5level %d{dd/MM/yyyy HH:mm:ss} %logger{36} - %msg%n"
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7
+
 # Adaptador primario de consola (DemoDataLoader): crea 2 órdenes de ejemplo al arrancar.
 app:
   demo-data:
