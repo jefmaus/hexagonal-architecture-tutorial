@@ -36,6 +36,11 @@ class HexagonalArchitectureTest {
 
     // ─────────────────────────── 1. La regla de dependencia ───────────────────────────
 
+    /**
+     * Valida la dirección de las dependencias entre capas: infrastructure puede usar application y domain;
+     * application solo puede ser usada por infrastructure; domain solo por application e infrastructure.
+     * Nadie puede depender de infrastructure.
+     */
     @ArchTest
     static final ArchRule dependencies_point_inwards = layeredArchitecture()
             .consideringOnlyDependenciesInLayers()
@@ -49,6 +54,9 @@ class HexagonalArchitectureTest {
 
     // ─────────────────────────── 2. Pureza del núcleo ───────────────────────────
 
+    /**
+     * Valida que las clases del dominio no importen Spring, JPA (jakarta/javax), Hibernate ni Jackson.
+     */
     @ArchTest
     static final ArchRule domain_is_framework_free = noClasses()
             .that().resideInAPackage(DOMAIN)
@@ -70,6 +78,10 @@ class HexagonalArchitectureTest {
                             "org.springframework.transaction.annotation.."))))
             .because("versión híbrida: de Spring, la aplicación solo puede usar @Service y @Transactional");
 
+    /**
+     * Valida que la capa de aplicación no importe clases de persistencia (JPA, Hibernate)
+     * ni de web (servlet, validación).
+     */
     @ArchTest
     static final ArchRule application_knows_nothing_about_persistence_or_web = noClasses()
             .that().resideInAPackage(APPLICATION)
@@ -79,6 +91,9 @@ class HexagonalArchitectureTest {
 
     // ─────────────────────────── 3. Puertos ───────────────────────────
 
+    /**
+     * Valida que las clases en application.port.in cuyo nombre termina en "UseCase" sean interfaces.
+     */
     @ArchTest
     static final ArchRule input_ports_are_interfaces = classes()
             .that().resideInAPackage("..application.port.in..")
@@ -86,12 +101,18 @@ class HexagonalArchitectureTest {
             .should().beInterfaces()
             .because("un puerto de entrada es un contrato, no una implementación");
 
+    /**
+     * Valida que todas las clases en application.port.out sean interfaces (contratos que implementa la infraestructura).
+     */
     @ArchTest
     static final ArchRule output_ports_are_interfaces = classes()
             .that().resideInAPackage("..application.port.out..")
             .should().beInterfaces()
             .because("un puerto de salida es un contrato que implementa la infraestructura");
 
+    /**
+     * Valida que cada clase en application.service implemente una interfaz cuyo nombre termina en "UseCase".
+     */
     @ArchTest
     static final ArchRule services_implement_use_cases = classes()
             .that().resideInAPackage("..application.service..")
@@ -100,18 +121,28 @@ class HexagonalArchitectureTest {
 
     // ─────────────────────────── 4. Adaptadores ───────────────────────────
 
+    /**
+     * Valida que los adaptadores de entrada (controllers, CLI) no dependan de los de salida:
+     * deben pasar siempre por los casos de uso.
+     */
     @ArchTest
     static final ArchRule driving_adapters_do_not_know_driven_adapters = noClasses()
             .that().resideInAPackage("..adapter.in..")
             .should().dependOnClassesThat().resideInAPackage("..adapter.out..")
             .because("el controller habla con los casos de uso, nunca directamente con la base de datos");
 
+    /**
+     * Valida que los adaptadores de salida no dependan de los de entrada.
+     */
     @ArchTest
     static final ArchRule driven_adapters_do_not_know_driving_adapters = noClasses()
             .that().resideInAPackage("..adapter.out..")
             .should().dependOnClassesThat().resideInAPackage("..adapter.in..")
             .because("los adaptadores de salida no saben quién inició la petición");
 
+    /**
+     * Valida que solo el paquete adapter.out.persistence use interfaces de Spring Data (Repository).
+     */
     @ArchTest
     static final ArchRule spring_data_repositories_stay_inside_persistence_adapter = noClasses()
             .that().resideOutsideOfPackage("..adapter.out.persistence..")
