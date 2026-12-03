@@ -371,6 +371,16 @@ table.tbl{border-collapse:collapse;width:100%;min-width:600px;font-size:.93rem}
 .tbl th,.tbl td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
 .tbl thead th{font:600 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .tbl tbody th{font-weight:700;white-space:nowrap}
+/* 06 · mapa por capa */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+table.lay{min-width:720px}
+.lay td,.lay tbody th{background:var(--cb)}
+.lay th.lc{border-left:4px solid var(--c);color:var(--c);font:700 .82rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;white-space:normal}
+.lay th.lc small{display:block;margin-top:6px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-2)}
+.lay td.sp{width:24%}
+.lay td ul{margin:0;padding-left:1.1em}
+.lay td li{margin:3px 0}
+.lay-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:.84rem;color:var(--ink-2)}
 
 /* 08 · decidir */
 .quiz{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:start}
@@ -494,8 +504,8 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
   <div>
     <p class="label">Guía interactiva · Arquitectura Hexagonal · Puertos y Adaptadores</p>
     <h1>El negocio en el <em class="e-dom">centro</em>. La tecnología, <em class="e-port">enchufada</em> por fuera.</h1>
-    <p class="lead">La arquitectura explicada con una API real de gestión de órdenes en Spring Boot: 36 clases, 47 tests y un guardián de arquitectura. Toca, cambia piezas y sigue una petición de punta a punta.</p>
-    <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot 4.1.2</span><span class="tag">H2 + JPA</span><span class="tag">ArchUnit 1.5</span><span class="tag">47 tests</span></div>
+    <p class="lead">La arquitectura explicada con una API real de gestión de órdenes en Spring Boot: 35 clases, 46 tests y un guardián de arquitectura. Toca, cambia piezas y sigue una petición de punta a punta.</p>
+    <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot 4.1.2</span><span class="tag">H2 + JPA</span><span class="tag">ArchUnit 1.5</span><span class="tag">46 tests</span></div>
     <div class="cta"><a class="btn primary" href="#ideas">Empezar por la idea</a><a class="btn" href="#peticion">Seguir una petición</a></div>
   </div>
 
@@ -545,7 +555,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
         <span class="label" id="lbl-right">Dónde se guarda · adaptador secundario</span>
         <div class="seg" role="radiogroup" aria-labelledby="lbl-right">
           <button type="button" role="radio" aria-checked="true" data-right="jpa"><b>JPA · H2</b><small>OrderJpaAdapter</small></button>
-          <button type="button" role="radio" aria-checked="false" data-right="mem"><b>Map en memoria</b><small>InMemoryOrderRepositoryAdapter</small></button>
+          <button type="button" role="radio" aria-checked="false" data-right="fake"><b>Map (tests)</b><small>FakeOrderRepositoryAdapter</small></button>
         </div>
       </div>
     </div>
@@ -598,8 +608,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
         <div class="row" role="row"><span role="cell">El portátil</span><span class="arr" aria-hidden="true">→</span><span role="cell">El núcleo: <code>domain/</code> + <code>application/</code></span></div>
         <div class="row" role="row"><span role="cell">El puerto USB (una especificación)</span><span class="arr" aria-hidden="true">→</span><span role="cell">Los puertos: <code>OrderRepositoryPort</code>, <code>OrderNotificationPort</code></span></div>
         <div class="row" role="row"><span role="cell">Ratón, teclado, disco</span><span class="arr" aria-hidden="true">→</span><span role="cell">Los adaptadores: <code>OrderJpaAdapter</code>, <code>LoggingOrderNotificationAdapter</code></span></div>
-        <div class="row" role="row"><span role="cell">Cambiar de ratón sin abrir el portátil</span><span class="arr" aria-hidden="true">→</span><span role="cell">Perfil <code>inmemory</code>: otro adaptador, 0 líneas del núcleo</span></div>
-        <div class="row" role="row"><span role="cell">El dispositivo de prueba de la fábrica</span><span class="arr" aria-hidden="true">→</span><span role="cell"><code>InMemoryOrderRepositoryAdapter</code> y <code>FakeOrderNotificationAdapter</code> en los tests</span></div>
+        <div class="row" role="row"><span role="cell">El dispositivo de prueba de la fábrica</span><span class="arr" aria-hidden="true">→</span><span role="cell"><code>FakeOrderRepositoryAdapter</code> y <code>FakeOrderNotificationAdapter</code> en los tests</span></div>
       </div>
     </div>
   </div></div>
@@ -711,6 +720,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
             <text x="360" y="334" text-anchor="middle" class="t-cap c-app">APLICACIÓN · application/</text>
             <text x="360" y="268" text-anchor="middle" class="t-cap c-dom">DOMINIO</text>
             <text x="360" y="283" text-anchor="middle" class="t-xs t-dim">domain/</text>
+            <text x="119" y="170" text-anchor="middle" class="t-mono t-xs t-dim">adapter/in/</text>
             <text x="588" y="160" text-anchor="middle" class="t-mono t-xs t-dim">adapter/out/</text>
             <text x="360" y="410" text-anchor="middle" class="t-sm t-dim">cada pastilla es un paquete real · haz clic</text>
             <g class="hit" data-part="config" tabindex="0" role="button" aria-label="Paquete config"><rect class="shape pill-infra" x="310" y="58" width="100" height="26" rx="13"/><text x="360" y="75" text-anchor="middle" class="t-mono t-sm">config/</text></g>
@@ -722,7 +732,6 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
             <g class="hit" data-part="web" tabindex="0" role="button" aria-label="Paquete adapter/in/web"><rect class="shape pill-drv" x="52" y="182" width="134" height="26" rx="13"/><text x="119" y="199" text-anchor="middle" class="t-mono t-sm">adapter/in/web</text></g>
             <g class="hit" data-part="cli" tabindex="0" role="button" aria-label="Paquete adapter/in/cli"><rect class="shape pill-drv" x="52" y="254" width="134" height="26" rx="13"/><text x="119" y="271" text-anchor="middle" class="t-mono t-sm">adapter/in/cli</text></g>
             <g class="hit" data-part="jpa" tabindex="0" role="button" aria-label="Paquete persistence/jpa"><rect class="shape pill-dvn" x="514" y="172" width="148" height="26" rx="13"/><text x="588" y="189" text-anchor="middle" class="t-mono t-sm">persistence/jpa</text></g>
-            <g class="hit" data-part="inmemory" tabindex="0" role="button" aria-label="Paquete persistence/inmemory"><rect class="shape pill-dvn" x="540" y="217" width="148" height="26" rx="13"/><text x="614" y="234" text-anchor="middle" class="t-mono t-sm">persistence/inmemory</text></g>
             <g class="hit" data-part="notification" tabindex="0" role="button" aria-label="Paquete notification"><rect class="shape pill-dvn" x="514" y="262" width="148" height="26" rx="13"/><text x="588" y="279" text-anchor="middle" class="t-mono t-sm">notification</text></g>
           </svg>
         </div>
@@ -819,7 +828,68 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
     <div class="sec-head">
       <span class="sheet-no">Lámina 06 / 10</span>
       <h2>Explora el proyecto archivo por archivo</h2>
-      <p class="sec-lead">Cada archivo, coloreado por su capa. Selecciona uno para ver su papel, de qué puede depender y qué test lo prueba.</p>
+      <p class="sec-lead">Primero el mapa por capa de un vistazo; después, cada archivo coloreado por su capa. Selecciona uno para ver su papel, de qué puede depender y qué test lo prueba.</p>
+    </div>
+    <div class="tbl-wrap" style="margin-top:0;margin-bottom:28px">
+      <table class="tbl lay">
+        <caption class="sr-only">Qué va en cada capa del proyecto</caption>
+        <thead><tr><th scope="col">Capa</th><th scope="col">Subcapa / paquete</th><th scope="col">Componentes de este proyecto</th></tr></thead>
+        <tbody>
+          <tr class="L-infra">
+            <th scope="row" class="lc" rowspan="4">Infraestructura<small><code>infrastructure/</code></small></th>
+            <td class="sp"><b>Adaptadores IN (driving)</b><br><code>adapter/in/web</code><br><code>adapter/in/cli</code></td>
+            <td><ul>
+              <li><b>Controller y errores:</b> <code>OrderController</code>, <code>GlobalExceptionHandler</code> (traduce excepciones a HTTP).</li>
+              <li><b>DTOs:</b> <code>CreateOrderRequest</code>, <code>OrderItemRequest</code>, <code>OrderResponse</code>, <code>OrderItemResponse</code>.</li>
+              <li><b>Mapper web:</b> <code>OrderWebMapper</code> (DTO ⇄ Command / dominio).</li>
+              <li><b>Consola:</b> <code>DemoDataLoader</code>.</li>
+            </ul></td>
+          </tr>
+          <tr class="L-infra">
+            <td class="sp"><b>Adaptadores OUT (driven)</b><br><code>adapter/out/persistence/jpa</code><br><code>adapter/out/notification</code></td>
+            <td><ul>
+              <li><b>Implementan puertos de salida:</b> <code>OrderJpaAdapter</code> (<code>OrderRepositoryPort</code>), <code>LoggingOrderNotificationAdapter</code> (<code>OrderNotificationPort</code>).</li>
+              <li><b>Persistencia:</b> <code>OrderJpaEntity</code>, <code>OrderItemEmbeddable</code>.</li>
+              <li><b>Framework:</b> <code>SpringDataOrderRepository</code> (Spring Data JPA).</li>
+              <li><b>Mapper de persistencia:</b> <code>OrderJpaMapper</code> (entidad JPA ⇄ dominio).</li>
+            </ul></td>
+          </tr>
+          <tr class="L-infra">
+            <td class="sp"><b>Configuración</b><br><code>config/</code></td>
+            <td><ul>
+              <li><code>OpenApiConfig</code> (Swagger UI). En la rama <code>nucleo-puro</code> también <code>UseCaseConfig</code>, que conecta puertos y servicios.</li>
+              <li>Arranque: <code>HexagonalOrdersApplication</code> (raíz del paquete).</li>
+            </ul></td>
+          </tr>
+          <tr class="L-infra">
+            <td class="sp"><b>Detalles técnicos</b></td>
+            <td><ul><li>Anotaciones de Spring, JPA, validación y OpenAPI viven aquí; el dominio no las ve.</li></ul></td>
+          </tr>
+          <tr class="L-app">
+            <th scope="row" class="lc" rowspan="3">Aplicación<small><code>application/</code></small></th>
+            <td class="sp"><b>Puertos IN</b><br><code>port/in</code></td>
+            <td><ul><li><b>Casos de uso (interfaces):</b> <code>CreateOrderUseCase</code>, <code>GetOrderUseCase</code>, <code>ConfirmOrderUseCase</code>, <code>CancelOrderUseCase</code>.</li><li><b>Command:</b> <code>CreateOrderCommand</code>.</li></ul></td>
+          </tr>
+          <tr class="L-app">
+            <td class="sp"><b>Puertos OUT</b><br><code>port/out</code></td>
+            <td><ul><li><code>OrderRepositoryPort</code>, <code>OrderNotificationPort</code>: lo que el núcleo necesita del exterior.</li></ul></td>
+          </tr>
+          <tr class="L-app">
+            <td class="sp"><b>Servicios</b><br><code>service/</code></td>
+            <td><ul><li><code>CreateOrderService</code>, <code>GetOrderService</code>, <code>ConfirmOrderService</code>, <code>CancelOrderService</code>.</li><li>Orquestan: cargar → regla del dominio → guardar → avisar. Son la frontera de la transacción; no contienen reglas de negocio.</li></ul></td>
+          </tr>
+          <tr class="L-dom">
+            <th scope="row" class="lc" rowspan="2">Dominio<small><code>domain/</code></small></th>
+            <td class="sp"><b>Modelo</b><br><code>model/</code></td>
+            <td><ul><li><b>Raíz de agregado:</b> <code>Order</code> (<code>confirm()</code>, <code>cancel()</code>).</li><li><b>Value objects:</b> <code>OrderItem</code>, <code>Money</code>, <code>OrderId</code>.</li><li><b>Enum de estados:</b> <code>OrderStatus</code>.</li></ul></td>
+          </tr>
+          <tr class="L-dom">
+            <td class="sp"><b>Excepciones</b><br><code>exception/</code></td>
+            <td><ul><li><code>DomainException</code>, <code>InvalidOrderStateException</code>, <code>OrderNotFoundException</code>: errores de negocio, sin nada de HTTP.</li></ul></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="lay-foot"><span>Regla de dependencia: <b>Infraestructura → Aplicación → Dominio</b> (todo apunta hacia el centro).</span><span>Mappers y anotaciones técnicas viven solo en <code>infrastructure/</code>.</span></div>
     </div>
     <div class="filters" id="xp-filters" role="group" aria-label="Resaltar por capa"></div>
     <div class="xp">
@@ -835,7 +905,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
     <div class="sec-head">
       <span class="sheet-no">Lámina 07 / 10</span>
       <h2>Híbrido o núcleo puro</h2>
-      <p class="sec-lead">El repositorio tiene dos ramas que pasan los mismos 47 tests. Compara qué cambia y decide qué te compensa.</p>
+      <p class="sec-lead">El repositorio tiene dos ramas que pasan los mismos 46 tests. Compara qué cambia y decide qué te compensa.</p>
     </div>
     <div class="seg" role="radiogroup" aria-label="Versión" style="max-width:560px">
       <button type="button" role="radio" aria-checked="true" data-hp="hyb"><b>Híbrido</b><small>rama main</small></button>
@@ -949,10 +1019,8 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
         <div class="cmds">
           <div class="cmd"><code>./mvnw spring-boot:run</code><button type="button" data-copy="./mvnw spring-boot:run">Copiar</button></div>
           <p class="cmd-cap">Arranca con H2 y datos de ejemplo.</p>
-          <div class="cmd"><code>./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory</code><button type="button" data-copy="./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory">Copiar</button></div>
-          <p class="cmd-cap">Mismo núcleo, otro adaptador.</p>
           <div class="cmd"><code>./mvnw verify</code><button type="button" data-copy="./mvnw verify">Copiar</button></div>
-          <p class="cmd-cap">47 tests, ArchUnit incluido.</p>
+          <p class="cmd-cap">46 tests, ArchUnit incluido.</p>
           <div class="cmd"><code>git diff main nucleo-puro</code><button type="button" data-copy="git diff main nucleo-puro">Copiar</button></div>
           <p class="cmd-cap">Del híbrido al núcleo puro.</p>
         </div>
@@ -1092,8 +1160,8 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
       cli: { t1: 'Consola', t2: 'DemoDataLoader', log: 'DemoDataLoader.run()  →  CreateOrderUseCase.createOrder(command)', how: 'Entrada: CommandLineRunner al arrancar (app.demo-data.enabled=true). Usa el MISMO puerto que el controller.' }
     };
     var RIGHT = {
-      jpa: { t1: 'JPA · H2', t2: 'OrderJpaAdapter', log: '[PERSISTENCIA] Adaptador activo para OrderRepositoryPort: JPA (base de datos)', how: 'Salida: perfil por defecto → ./mvnw spring-boot:run' },
-      mem: { t1: 'Map en memoria', t2: 'InMemory…Adapter', log: '[PERSISTENCIA] Adaptador activo para OrderRepositoryPort: EN MEMORIA (Map)', how: 'Salida: ./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory' }
+      jpa: { t1: 'JPA · H2', t2: 'OrderJpaAdapter', log: '[PERSISTENCIA] Adaptador activo para OrderRepositoryPort: JPA (base de datos)', how: 'Salida: ./mvnw spring-boot:run' },
+      fake: { t1: 'Map (tests)', t2: 'FakeOrder…Adapter', log: 'FakeOrderRepositoryAdapter.save(order)  →  Map en memoria, sin Spring ni base de datos', how: 'Salida: ./mvnw test -Dtest=CreateOrderServiceTest (el servicio se crea con new y recibe el adaptador falso).' }
     };
     var st = { left: 'rest', right: 'jpa', n: 0 };
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1142,11 +1210,11 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
       'port-in': { L: 'port', k: 'Frontera · lado driving', t: 'Puertos de entrada', d: 'Interfaces que dicen qué ofrece la aplicación. Los adaptadores primarios las invocan sin saber qué clase hay detrás.', c: ['CreateOrderUseCase', 'GetOrderUseCase', 'ConfirmOrderUseCase', 'CancelOrderUseCase', 'CreateOrderCommand'], eq: '<b>Clean:</b> Input Boundary · <b>Proyecto:</b> <code>application/port/in</code>', dep: 'Dominio.' },
       'port-out': { L: 'port', k: 'Frontera · lado driven', t: 'Puertos de salida', d: 'Interfaces con lo que la aplicación necesita del exterior. Las define el núcleo y las implementa la infraestructura: aquí se invierte la dependencia.', c: ['OrderRepositoryPort', 'OrderNotificationPort'], eq: '<b>Clean:</b> Output Boundary / Gateway · <b>Proyecto:</b> <code>application/port/out</code>', dep: 'Dominio.' },
       driving: { L: 'drv', k: 'Anillo exterior · izquierda', t: 'Adaptadores primarios (driving)', d: 'Traducen una petición del exterior (HTTP, consola, un test) en una llamada a un puerto de entrada.', c: ['OrderController', 'GlobalExceptionHandler', 'OrderWebMapper', 'CreateOrderRequest', 'OrderItemRequest', 'OrderResponse', 'OrderItemResponse', 'DemoDataLoader'], eq: '<b>Clean:</b> Controllers (Interface Adapters) · <b>Proyecto:</b> <code>infrastructure/adapter/in</code>', dep: 'Puertos de entrada, dominio y frameworks web.' },
-      driven: { L: 'dvn', k: 'Anillo exterior · derecha', t: 'Adaptadores secundarios (driven)', d: 'Implementan un puerto de salida con una tecnología concreta. Puedes cambiar uno por otro sin tocar el núcleo.', c: ['OrderJpaAdapter', 'OrderJpaEntity', 'OrderItemEmbeddable', 'SpringDataOrderRepository', 'OrderJpaMapper', 'InMemoryOrderRepositoryAdapter', 'LoggingOrderNotificationAdapter'], eq: '<b>Clean:</b> Gateways (Interface Adapters) · <b>Proyecto:</b> <code>infrastructure/adapter/out</code>', dep: 'Puertos de salida, dominio y frameworks de persistencia.' },
+      driven: { L: 'dvn', k: 'Anillo exterior · derecha', t: 'Adaptadores secundarios (driven)', d: 'Implementan un puerto de salida con una tecnología concreta. Puedes cambiar uno por otro sin tocar el núcleo.', c: ['OrderJpaAdapter', 'OrderJpaEntity', 'OrderItemEmbeddable', 'SpringDataOrderRepository', 'OrderJpaMapper', 'LoggingOrderNotificationAdapter'], eq: '<b>Clean:</b> Gateways (Interface Adapters) · <b>Proyecto:</b> <code>infrastructure/adapter/out</code>', dep: 'Puertos de salida, dominio y frameworks de persistencia.' },
       infra: { L: 'infra', k: 'Anillo exterior', t: 'Infraestructura', d: 'Todo lo que es tecnología: adaptadores, configuración, arranque y librerías. Es el detalle; el negocio vive dentro.', c: ['HexagonalOrdersApplication', 'OpenApiConfig', 'application.yml', 'pom.xml', '+ todos los adaptadores'], eq: '<b>Clean:</b> Interface Adapters + Frameworks &amp; Drivers · <b>Proyecto:</b> <code>infrastructure/</code>', dep: 'Cualquier capa interior y cualquier framework.' },
       entities: { L: 'dom', k: 'Clean · círculo central', t: 'Entities', d: 'Las reglas de negocio más estables, las que existirían aunque no hubiera software. En este proyecto son el dominio.', c: DOMC, eq: '<b>Hexagonal:</b> dentro (dominio) · <b>Proyecto:</b> <code>domain/</code>', dep: 'Nada.' },
       usecases: { L: 'app', k: 'Clean · segundo círculo', t: 'Use Cases', d: 'Reglas propias de esta aplicación. Incluyen las boundaries de entrada y salida, que en hexagonal se llaman puertos.', c: ['ConfirmOrderService', 'ConfirmOrderUseCase', 'OrderRepositoryPort', '+ el resto de application/'], eq: '<b>Hexagonal:</b> aplicación + puertos · <b>Proyecto:</b> <code>application/</code>', dep: 'Entities.' },
-      ifadapters: { L: 'infra', k: 'Clean · tercer círculo', t: 'Interface Adapters', d: 'Convierten datos entre el formato de los casos de uso y el de la web o la base de datos: controllers, presenters y gateways.', c: ['OrderController', 'OrderWebMapper', 'OrderJpaAdapter', 'OrderJpaMapper', 'InMemoryOrderRepositoryAdapter', 'LoggingOrderNotificationAdapter'], eq: '<b>Hexagonal:</b> adaptadores · <b>Proyecto:</b> <code>infrastructure/adapter/</code>', dep: 'Use Cases y Entities.' },
+      ifadapters: { L: 'infra', k: 'Clean · tercer círculo', t: 'Interface Adapters', d: 'Convierten datos entre el formato de los casos de uso y el de la web o la base de datos: controllers, presenters y gateways.', c: ['OrderController', 'OrderWebMapper', 'OrderJpaAdapter', 'OrderJpaMapper', 'LoggingOrderNotificationAdapter'], eq: '<b>Hexagonal:</b> adaptadores · <b>Proyecto:</b> <code>infrastructure/adapter/</code>', dep: 'Use Cases y Entities.' },
       frameworks: { L: 'infra', k: 'Clean · círculo exterior', t: 'Frameworks & Drivers', d: 'Spring Boot, H2, Hibernate, el servidor web. Código de pegamento con casi ninguna lógica.', c: ['HexagonalOrdersApplication', 'OpenApiConfig', 'application.yml', 'pom.xml'], eq: '<b>Hexagonal:</b> los actores y la tecnología de fuera · <b>Proyecto:</b> <code>infrastructure/config</code> + dependencias', dep: 'Todo lo de dentro.' },
       model: { L: 'dom', k: 'domain/model', t: 'Modelo del dominio', d: '<code>Order</code> es la raíz del agregado: todo cambio pasa por <code>confirm()</code> o <code>cancel()</code> y nadie puede dejarla en un estado inválido.', c: ['Order ★ raíz de agregado', 'OrderItem · value object', 'Money · value object', 'OrderId · value object', 'OrderStatus · estados'], eq: '<b>Hexagonal:</b> dominio · <b>Clean:</b> Entities', dep: 'Solo Java.' },
       exception: { L: 'dom', k: 'domain/exception', t: 'Excepciones de negocio', d: 'Errores con nombre propio. No saben nada de HTTP: <code>GlobalExceptionHandler</code> los traduce a 404, 409 y 422.', c: ['DomainException → 422', 'InvalidOrderStateException → 409', 'OrderNotFoundException → 404'], eq: '<b>Hexagonal:</b> dominio · <b>Clean:</b> Entities', dep: 'Solo Java y el modelo.' },
@@ -1155,8 +1223,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
       pout: { L: 'port', k: 'application/port/out', t: 'Puertos de salida', d: 'Lo que la aplicación necesita: guardar órdenes y avisar al cliente. Dos enchufes, cada uno con su adaptador.', c: ['OrderRepositoryPort', 'OrderNotificationPort'], eq: '<b>Hexagonal:</b> puertos driven · <b>Clean:</b> Output Boundary / Gateway', dep: 'Dominio.' },
       web: { L: 'drv', k: 'infrastructure/adapter/in/web', t: 'Adaptador REST', d: 'JSON → DTO → Command → caso de uso → dominio → DTO → JSON. Los errores salen en formato <code>ProblemDetail</code> (RFC 9457).', c: ['OrderController', 'GlobalExceptionHandler', 'mapper/OrderWebMapper', 'dto/CreateOrderRequest', 'dto/OrderItemRequest', 'dto/OrderResponse', 'dto/OrderItemResponse'], eq: '<b>Hexagonal:</b> adaptador primario · <b>Clean:</b> Controller', dep: 'Puertos de entrada, dominio, Spring MVC y Validation.' },
       cli: { L: 'drv', k: 'infrastructure/adapter/in/cli', t: 'Adaptador de consola', d: '<code>DemoDataLoader</code> crea dos órdenes de ejemplo al arrancar usando los mismos puertos que el controller. Prueba de que el núcleo no sabe quién lo llama.', c: ['DemoDataLoader'], eq: '<b>Hexagonal:</b> adaptador primario · <b>Clean:</b> Controller', dep: 'Puertos de entrada y dominio.' },
-      jpa: { L: 'dvn', k: 'infrastructure/adapter/out/persistence/jpa', t: 'Adaptador JPA', d: 'Implementa <code>OrderRepositoryPort</code> con Spring Data JPA y H2. La entidad JPA es un modelo distinto del dominio y <code>OrderJpaMapper</code> traduce en los dos sentidos. Activo salvo con el perfil <code>inmemory</code>.', c: ['OrderJpaAdapter', 'OrderJpaEntity', 'OrderItemEmbeddable', 'SpringDataOrderRepository', 'OrderJpaMapper'], eq: '<b>Hexagonal:</b> adaptador secundario · <b>Clean:</b> Gateway', dep: 'Puerto de salida, dominio y JPA.' },
-      inmemory: { L: 'dvn', k: 'infrastructure/adapter/out/persistence/inmemory', t: 'Adaptador en memoria', d: 'Implementa el mismo puerto con un <code>ConcurrentHashMap</code>. Se activa con el perfil <code>inmemory</code> y lo reutilizan los tests de aplicación.', c: ['InMemoryOrderRepositoryAdapter'], eq: '<b>Hexagonal:</b> adaptador secundario · <b>Clean:</b> Gateway', dep: 'Puerto de salida y dominio.' },
+      jpa: { L: 'dvn', k: 'infrastructure/adapter/out/persistence/jpa', t: 'Adaptador JPA', d: 'Implementa <code>OrderRepositoryPort</code> con Spring Data JPA y H2. La entidad JPA es un modelo distinto del dominio y <code>OrderJpaMapper</code> traduce en los dos sentidos.', c: ['OrderJpaAdapter', 'OrderJpaEntity', 'OrderItemEmbeddable', 'SpringDataOrderRepository', 'OrderJpaMapper'], eq: '<b>Hexagonal:</b> adaptador secundario · <b>Clean:</b> Gateway', dep: 'Puerto de salida, dominio y JPA.' },
       notification: { L: 'dvn', k: 'infrastructure/adapter/out/notification', t: 'Adaptador de notificaciones', d: 'Implementa <code>OrderNotificationPort</code> escribiendo en el log. Mañana puede ser email o Kafka sin tocar el núcleo.', c: ['LoggingOrderNotificationAdapter'], eq: '<b>Hexagonal:</b> adaptador secundario · <b>Clean:</b> Gateway', dep: 'Puerto de salida, dominio y SLF4J.' },
       config: { L: 'infra', k: 'infrastructure/config', t: 'Configuración', d: '<code>OpenApiConfig</code> publica Swagger UI. En la rama <code>nucleo-puro</code> aquí vive también <code>UseCaseConfig</code>, que crea los casos de uso sin anotaciones.', c: ['OpenApiConfig', 'UseCaseConfig (rama nucleo-puro)'], eq: '<b>Clean:</b> Frameworks &amp; Drivers', dep: 'Cualquier capa.' }
     };
@@ -1375,8 +1442,8 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
             F('CancelOrderUseCase.java', 'port', 'Puerto de entrada', '<code>cancelOrder(OrderId)</code>. Posible desde <code>PENDING</code> o <code>CONFIRMED</code>: una orden confirmada aún no se ha enviado, así que el cliente todavía puede anularla.', 'CancelOrderServiceTest.java')
           ]),
           D('port/out', [
-            F('OrderRepositoryPort.java', 'port', 'Puerto de salida', '<code>save</code>, <code>findById</code> y <code>findAll</code>, en el idioma del dominio. Aquí ocurre la inversión de dependencias: lo define el núcleo y lo implementan <code>OrderJpaAdapter</code> e <code>InMemoryOrderRepositoryAdapter</code>.', 'OrderJpaAdapterTest.java'),
-            F('OrderNotificationPort.java', 'port', 'Puerto de salida', '<code>notifyOrderConfirmed</code> y <code>notifyOrderCancelled</code>. Al núcleo no le importa si es log, email o Kafka.', 'ConfirmOrderServiceTest.java')
+            F('OrderRepositoryPort.java', 'port', 'Puerto de salida', '<code>save</code>, <code>findById</code> y <code>findAll</code>, en el idioma del dominio. Aquí ocurre la inversión de dependencias: lo define el núcleo y lo implementa <code>OrderJpaAdapter</code>.', 'OrderJpaAdapterTest.java'),
+            F('OrderNotificationPort.java', 'port', 'Puerto de salida', '<code>notifyOrderConfirmed</code> y <code>notifyOrderCancelled</code>. Al núcleo no le importa si es log, email o Kafka.', 'OrderFlowIntegrationTest.java')
           ]),
           D('service', [
             F('CreateOrderService.java', 'app', 'Servicio de aplicación', 'Implementa <code>CreateOrderUseCase</code>: convierte el Command en <code>OrderItem</code>, llama a <code>Order.create()</code> y guarda.', 'CreateOrderServiceTest.java'),
@@ -1388,7 +1455,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
         D('infrastructure', [
           D('adapter/in/web', [
             F('OrderController.java', 'drv', 'Adaptador primario REST', 'Cinco endpoints en <code>/api/orders</code>. Traduce HTTP ⇄ puertos de entrada y no contiene reglas de negocio.', 'OrderControllerTest.java'),
-            F('GlobalExceptionHandler.java', 'drv', 'Parte del adaptador REST', 'Traduce excepciones del dominio a <code>ProblemDetail</code> (RFC 9457): 404, 409, 422 y 400 de validación.', 'OrderControllerTest.java'),
+            F('GlobalExceptionHandler.java', 'drv', 'Parte del adaptador REST', 'Traduce excepciones del dominio a <code>ProblemDetail</code> (RFC 9457): 404, 409, 422, 400 de validación y un 500 genérico para errores inesperados. Registra los errores en <code>logs/orders.log</code>.', 'OrderControllerTest.java'),
             D('dto', [
               F('CreateOrderRequest.java', 'drv', 'DTO de entrada', 'Cuerpo JSON de <code>POST /api/orders</code> con <code>@NotBlank</code>, <code>@NotEmpty</code> y <code>@Valid</code>. Nunca entra al núcleo.', 'OrderControllerTest.java'),
               F('OrderItemRequest.java', 'drv', 'DTO de entrada', 'Cada ítem del JSON, con <code>@Positive</code> en cantidad y precio.', 'OrderControllerTest.java'),
@@ -1403,14 +1470,11 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
             F('DemoDataLoader.java', 'drv', 'Adaptador primario de consola', '<code>CommandLineRunner</code> que crea dos órdenes de ejemplo al arrancar con <code>CreateOrderUseCase</code> y <code>ConfirmOrderUseCase</code>. Se apaga con <code>app.demo-data.enabled=false</code>.', null, 'Puertos de entrada y dominio.')
           ]),
           D('adapter/out/persistence/jpa', [
-            F('OrderJpaAdapter.java', 'dvn', 'Adaptador secundario de persistencia', 'Implementa <code>OrderRepositoryPort</code> con Spring Data JPA y H2. Activo salvo con el perfil <code>inmemory</code> (<code>@Profile("!inmemory")</code>).', 'OrderJpaAdapterTest.java'),
+            F('OrderJpaAdapter.java', 'dvn', 'Adaptador secundario de persistencia', 'Implementa <code>OrderRepositoryPort</code> con Spring Data JPA y H2.', 'OrderJpaAdapterTest.java'),
             F('OrderJpaEntity.java', 'dvn', 'Modelo de persistencia', '<code>@Entity</code> de la tabla <code>orders</code>. Es otro modelo, distinto de <code>Order</code>: puede cambiar por razones de base de datos sin tocar el dominio.', 'OrderJpaAdapterTest.java'),
             F('OrderItemEmbeddable.java', 'dvn', 'Modelo de persistencia', '<code>@Embeddable</code> para la tabla <code>order_items</code> (colección ordenada por <code>line_number</code>).', 'OrderJpaAdapterTest.java'),
             F('SpringDataOrderRepository.java', 'dvn', 'Detalle técnico', '<code>JpaRepository&lt;OrderJpaEntity, UUID&gt;</code>. ArchUnit impide que salga de este paquete.', 'OrderJpaAdapterTest.java'),
             F('OrderJpaMapper.java', 'dvn', 'Mapper', '<code>toEntity(order)</code> y <code>toDomain(entity)</code>, que usa <code>Order.restore()</code>. Es package-private: nadie fuera del adaptador lo ve.', 'OrderJpaAdapterTest.java')
-          ]),
-          D('adapter/out/persistence/inmemory', [
-            F('InMemoryOrderRepositoryAdapter.java', 'dvn', 'Adaptador secundario alternativo', 'Implementa el mismo puerto con un <code>ConcurrentHashMap</code>. Se activa con el perfil <code>inmemory</code> y lo reutilizan los tests de aplicación.', 'InMemoryProfileIntegrationTest.java')
           ]),
           D('adapter/out/notification', [
             F('LoggingOrderNotificationAdapter.java', 'dvn', 'Adaptador secundario de notificaciones', 'Implementa <code>OrderNotificationPort</code> escribiendo <code>[NOTIFICACION]</code> en el log. Sustitúyelo por email o Kafka sin tocar el núcleo.', 'UseCaseTransactionIntegrationTest.java')
@@ -1431,16 +1495,16 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
           F('OrderItemTest.java', 'test', 'Test de dominio', '3 tests: subtotal y validaciones de cantidad y precio.', null)
         ]),
         D('application/service', [
-          F('CreateOrderServiceTest.java', 'test', 'Test de aplicación', 'Conecta el servicio a <code>InMemoryOrderRepositoryAdapter</code>. Sin Mockito y sin Spring.', null),
-          F('GetOrderServiceTest.java', 'test', 'Test de aplicación', 'Consulta por id y lista, con el adaptador en memoria.', null),
-          F('ConfirmOrderServiceTest.java', 'test', 'Test de aplicación', 'Confirma, comprueba que se guardó y que el fake de notificación recibió el aviso.', null),
-          F('CancelOrderServiceTest.java', 'test', 'Test de aplicación', 'Cancela desde PENDING y CONFIRMED y rechaza una segunda cancelación.', null),
+          F('CreateOrderServiceTest.java', 'test', 'Test de aplicación', '2 tests en JUnit puro: crea y guarda la orden, y no guarda nada si el dominio la rechaza.', null),
+          F('GetOrderServiceTest.java', 'test', 'Test de aplicación', '2 tests: devuelve la orden si existe y lanza <code>OrderNotFoundException</code> si no.', null),
+          F('ConfirmOrderServiceTest.java', 'test', 'Test de aplicación', '3 tests: confirma, guarda y avisa; y no avisa a nadie si la orden no existe o el dominio rechaza la transición.', null),
+          F('CancelOrderServiceTest.java', 'test', 'Test de aplicación', '2 tests: cancela y avisa; una orden cancelada no se puede cancelar otra vez.', null),
+          F('FakeOrderRepositoryAdapter.java', 'test', 'Adaptador falso', 'Implementa <code>OrderRepositoryPort</code> con un <code>Map</code> en memoria. Los servicios se prueban sin Spring ni base de datos.', null),
           F('FakeOrderNotificationAdapter.java', 'test', 'Adaptador falso', 'Implementa <code>OrderNotificationPort</code> guardando los avisos en una lista. Es el «dispositivo de prueba» de la analogía USB.', null)
         ]),
-        D('infrastructure/adapter/in/web', [F('OrderControllerTest.java', 'test', 'Test del adaptador REST', '<code>@WebMvcTest</code> con <code>@MockitoBean</code> de los 4 puertos de entrada. 5 tests: creación, validación y traducción de errores a HTTP.', null)]),
+        D('infrastructure/adapter/in/web', [F('OrderControllerTest.java', 'test', 'Test del adaptador REST', '<code>@WebMvcTest</code> con <code>@MockitoBean</code> de los 4 puertos de entrada. 6 tests: creación, validación y traducción de errores a HTTP (404, 409, 422 y 500).', null)]),
         D('infrastructure/adapter/out/persistence/jpa', [F('OrderJpaAdapterTest.java', 'test', 'Test del adaptador JPA', '<code>@DataJpaTest</code> contra H2 real: guarda, limpia la caché y vuelve a leer.', null)]),
         F('OrderFlowIntegrationTest.java', 'test', 'Test de punta a punta', '<code>@SpringBootTest</code> con MockMvc: crear, confirmar y cancelar por HTTP con todas las capas.', null),
-        F('InMemoryProfileIntegrationTest.java', 'test', 'Test de cambio de adaptador', '<code>@ActiveProfiles("inmemory")</code>: los mismos casos de uso funcionan con el otro adaptador.', null),
         F('UseCaseTransactionIntegrationTest.java', 'test', 'Test de transacción', 'Si la notificación falla después de guardar, la confirmación se deshace. Pasa igual en <code>main</code> y en <code>nucleo-puro</code>.', null)
       ]),
       D('docs', [
@@ -1453,7 +1517,11 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
       ]),
       F('pom.xml', 'infra', 'Build Maven', 'Spring Boot 4.1.2, Java 21, springdoc 3.2.0 y ArchUnit 1.5.1. El dominio no usa ninguna de estas dependencias.', null),
       F('README.md', 'doc', 'Documentación', 'La guía completa en 18 secciones, con diagramas Mermaid y SVG.', null),
-      F('requests.http', 'doc', 'Peticiones de ejemplo', 'Listas para IntelliJ o VS Code REST Client.', null)
+      F('requests.http', 'doc', 'Peticiones de ejemplo', 'Listas para IntelliJ o VS Code REST Client.', null),
+      D('postman', [
+        F('hexagonal-orders.postman_collection.json', 'doc', 'Colección de Postman', 'Los 5 endpoints. «Crear orden» guarda el id en la variable <code>orderId</code> para las demás peticiones.', null)
+      ]),
+      F('LICENSE', 'doc', 'Licencia', 'MIT: puedes usar, copiar y adaptar el proyecto libremente.', null)
     ];
     var FILES = {}, BYNAME = {}, seq = 0;
     function build(nodes, prefix) {

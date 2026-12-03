@@ -7,6 +7,7 @@ import com.example.orders.domain.model.Money;
 import com.example.orders.domain.model.Order;
 import com.example.orders.domain.model.OrderItem;
 
+import java.time.Instant;
 import java.util.List;
 
 /**
@@ -22,7 +23,8 @@ import java.util.List;
  * </ol>
  *
  * <p>Depende de {@link OrderRepositoryPort} (una interfaz), nunca de JPA. {@code UseCaseConfig} le pasa
- * la implementación que haya disponible (JPA o en memoria) sin que esta clase se entere.</p>
+ * la implementación que haya disponible ({@code OrderJpaAdapter}; en los tests, un adaptador falso)
+ * sin que esta clase se entere.</p>
  */
 public class CreateOrderService implements CreateOrderUseCase {
 
@@ -42,7 +44,7 @@ public class CreateOrderService implements CreateOrderUseCase {
                         Money.of(item.unitPrice())))
                 .toList();
 
-        Order order = Order.create(command.customerId(), items);
+        Order order = Order.create(command.customerId(), items, Instant.now());
 
         return orderRepository.save(order);
     }

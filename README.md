@@ -3,8 +3,9 @@
 ![Java](https://img.shields.io/badge/Java-21%2B-007396?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.2-6DB33F?logo=springboot&logoColor=white)
 ![Arquitectura](https://img.shields.io/badge/Arquitectura-Hexagonal%20%C2%B7%20Ports%20%26%20Adapters-2563EB)
-![Tests](https://img.shields.io/badge/tests-47%20en%20verde-16A34A)
+![Tests](https://img.shields.io/badge/tests-46%20en%20verde-16A34A)
 ![ArchUnit](https://img.shields.io/badge/ArchUnit-guardi%C3%A1n%20de%20capas-F59E0B)
+![Licencia](https://img.shields.io/badge/licencia-MIT-64748B)
 
 > **Aprende arquitectura hexagonal en una tarde, con un proyecto real que compila, se ejecuta y se prueba solo.**
 > Cada clase del código dice en qué capa vive, qué papel cumple y de qué puede depender.
@@ -81,7 +82,7 @@ Esta regla vive en el dominio, en `OrderStatus.canTransitionTo`. El ejercicio de
 - [x] Qué es el **dominio** y por qué no debe saber nada de Spring, JPA ni HTTP.
 - [x] Qué es un **puerto** (de entrada y de salida) y qué es un **adaptador** (primario y secundario).
 - [x] Cómo se **invierte la dependencia** para que la base de datos dependa del negocio, y no al revés.
-- [x] Cómo **cambiar un adaptador por otro** (JPA ⇄ memoria) sin tocar una línea del núcleo.
+- [x] Cómo **cambiar un adaptador por otro** (JPA en la app ⇄ un adaptador falso en los tests) sin tocar una línea del núcleo.
 - [x] Cómo **probar** cada capa por separado y cómo **blindar** la arquitectura con ArchUnit.
 - [x] **Cuándo merece la pena** y cuándo es matar moscas a cañonazos.
 
@@ -97,7 +98,7 @@ Esta regla vive en el dominio, en `OrderStatus.canTransitionTo`. El ejercicio de
 ./mvnw spring-boot:run
 ```
 
-En Windows (CMD/PowerShell) usa `mvnw.cmd spring-boot:run`. Al arrancar, el adaptador de consola `DemoDataLoader` crea 2 órdenes de ejemplo.
+En Windows usa `mvnw.cmd spring-boot:run` en CMD o `.\mvnw.cmd spring-boot:run` en PowerShell. Al arrancar, el adaptador de consola `DemoDataLoader` crea 2 órdenes de ejemplo.
 
 | Qué | Dónde |
 |---|---|
@@ -105,6 +106,7 @@ En Windows (CMD/PowerShell) usa `mvnw.cmd spring-boot:run`. Al arrancar, el adap
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 | Consola H2 | http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:ordersdb`, usuario `sa`, sin contraseña) |
 | Peticiones listas para usar | [`requests.http`](requests.http) (IntelliJ o VS Code REST Client) |
+| Colección de Postman | [`postman/hexagonal-orders.postman_collection.json`](postman/hexagonal-orders.postman_collection.json) (impórtala y ejecuta primero "Crear orden") |
 
 Prueba rápida con `curl`:
 
@@ -127,14 +129,6 @@ Confirmar dos veces la misma orden devuelve un `409` en formato estándar [`Prob
  "detail":"La orden 18fd5804-… no puede pasar de CONFIRMED a CONFIRMED",
  "currentStatus":"CONFIRMED","targetStatus":"CONFIRMED"}
 ```
-
-🔌 **La demo estrella: cambiar de adaptador sin tocar el núcleo.** Arranca con el perfil `inmemory` y las órdenes se guardan en un `Map` en lugar de en la base de datos:
-
-```bash
-./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory
-```
-
-En el log verás: `[PERSISTENCIA] Adaptador activo para OrderRepositoryPort: EN MEMORIA (Map)`. El controller, los casos de uso y el dominio no han cambiado ni una línea.
 
 🧪 **Ejecutar todos los tests** (incluye el guardián de arquitectura):
 
@@ -228,7 +222,7 @@ De dentro hacia fuera:
 |---|---|---|---|
 | 🔵 **Dominio** | `domain` | Entidades, Value Objects, reglas de negocio, excepciones de negocio | **Nada** (solo Java) |
 | 🟢 **Aplicación** | `application` | Casos de uso (servicios) y **puertos**: interfaces de entrada y de salida | Dominio |
-| ⚪ **Infraestructura** | `infrastructure` | **Adaptadores**: REST, consola, JPA, memoria, notificaciones; configuración | Aplicación y dominio |
+| ⚪ **Infraestructura** | `infrastructure` | **Adaptadores**: REST, consola, JPA, notificaciones; configuración | Aplicación y dominio |
 
 **Los dos lados del hexágono:**
 
@@ -315,7 +309,6 @@ flowchart LR
 
     subgraph OUT["⚪ Infraestructura · adaptadores secundarios"]
         JPA["OrderJpaAdapter<br/>+ OrderJpaEntity + OrderJpaMapper<br/>+ SpringDataOrderRepository"]
-        MEM["InMemoryOrderRepositoryAdapter"]
         LOG["LoggingOrderNotificationAdapter"]
     end
 
@@ -324,7 +317,7 @@ flowchart LR
     PIN -. implementados por .-> SRV
     SRV -- usa --> DOM
     SRV -- usa --> P1 & P2
-    P1 -. implementado por .-> JPA & MEM
+    P1 -. implementado por .-> JPA
     P2 -. implementado por .-> LOG
 ```
 
@@ -382,8 +375,7 @@ src/main/java/com/example/orders/
     │   └── out/                             ▶ Adaptadores SECUNDARIOS (driven)
     │       ├── persistence/
     │       │   ├── jpa/ (OrderJpaAdapter, OrderJpaEntity, OrderItemEmbeddable,
-    │       │   │         SpringDataOrderRepository, OrderJpaMapper)
-    │       │   └── inmemory/InMemoryOrderRepositoryAdapter.java
+    │       │         SpringDataOrderRepository, OrderJpaMapper)
     │       └── notification/
     │           └── LoggingOrderNotificationAdapter.java
     └── config/
@@ -440,8 +432,8 @@ Responde a **qué sabe hacer el sistema**. **Orquesta** el dominio, pero no deci
 
 | Clase | Tipo | Responsabilidad | Implementaciones |
 |---|---|---|---|
-| [`OrderRepositoryPort`](src/main/java/com/example/orders/application/port/out/OrderRepositoryPort.java) | Puerto de salida | `save`, `findById`, `findAll`, en lenguaje del dominio | `OrderJpaAdapter`, `InMemoryOrderRepositoryAdapter` |
-| [`OrderNotificationPort`](src/main/java/com/example/orders/application/port/out/OrderNotificationPort.java) | Puerto de salida | Avisar al cliente de confirmaciones y cancelaciones | `LoggingOrderNotificationAdapter` |
+| [`OrderRepositoryPort`](src/main/java/com/example/orders/application/port/out/OrderRepositoryPort.java) | Puerto de salida | `save`, `findById`, `findAll`, en lenguaje del dominio | `OrderJpaAdapter` (en los tests: `FakeOrderRepositoryAdapter`) |
+| [`OrderNotificationPort`](src/main/java/com/example/orders/application/port/out/OrderNotificationPort.java) | Puerto de salida | Avisar al cliente de confirmaciones y cancelaciones | `LoggingOrderNotificationAdapter` (en los tests: `FakeOrderNotificationAdapter`) |
 
 **Servicios (`application.service`)**: implementan los puertos de entrada.
 
@@ -485,7 +477,7 @@ Aquí vive **todo lo técnico**. Los adaptadores **traducen** entre el mundo ext
 | Clase | Tipo | Responsabilidad |
 |---|---|---|
 | [`OrderController`](src/main/java/com/example/orders/infrastructure/adapter/in/web/OrderController.java) | Adaptador REST | Traduce HTTP → caso de uso → HTTP. Depende solo de los **puertos de entrada**. |
-| [`GlobalExceptionHandler`](src/main/java/com/example/orders/infrastructure/adapter/in/web/GlobalExceptionHandler.java) | Parte del adaptador REST | Traduce excepciones de dominio a HTTP: `OrderNotFoundException`→404, `InvalidOrderStateException`→409, `DomainException`→422 y validación→400, todo con `ProblemDetail`. |
+| [`GlobalExceptionHandler`](src/main/java/com/example/orders/infrastructure/adapter/in/web/GlobalExceptionHandler.java) | Parte del adaptador REST | Traduce excepciones de dominio a HTTP: `OrderNotFoundException`→404, `InvalidOrderStateException`→409, `DomainException`→422, validación→400 y cualquier error inesperado→500 genérico, todo con `ProblemDetail`. Registra los errores en `logs/orders.log` (WARN los esperados, ERROR los inesperados). |
 | [`CreateOrderRequest`](src/main/java/com/example/orders/infrastructure/adapter/in/web/dto/CreateOrderRequest.java), [`OrderItemRequest`](src/main/java/com/example/orders/infrastructure/adapter/in/web/dto/OrderItemRequest.java) | DTO de entrada | JSON de entrada con validación de **formato** (`@NotBlank`, `@Positive`). |
 | [`OrderResponse`](src/main/java/com/example/orders/infrastructure/adapter/in/web/dto/OrderResponse.java), [`OrderItemResponse`](src/main/java/com/example/orders/infrastructure/adapter/in/web/dto/OrderItemResponse.java) | DTO de salida | El **contrato público** de la API, desacoplado del modelo de dominio. |
 | [`OrderWebMapper`](src/main/java/com/example/orders/infrastructure/adapter/in/web/mapper/OrderWebMapper.java) | Mapper | `CreateOrderRequest` → `CreateOrderCommand` y `Order` → `OrderResponse`. |
@@ -495,13 +487,25 @@ Aquí vive **todo lo técnico**. Los adaptadores **traducen** entre el mundo ext
 
 | Clase | Tipo | Responsabilidad |
 |---|---|---|
-| [`OrderJpaAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderJpaAdapter.java) | Adaptador de persistencia | **Implementa** `OrderRepositoryPort` con JPA. Activo salvo con el perfil `inmemory`. |
+| [`OrderJpaAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderJpaAdapter.java) | Adaptador de persistencia | **Implementa** `OrderRepositoryPort` con JPA. Único adaptador de persistencia. |
 | [`OrderJpaEntity`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderJpaEntity.java) | Modelo de persistencia | El "molde de la tabla" `orders`. ⚠️ **No** es la entidad de dominio. |
 | [`OrderItemEmbeddable`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderItemEmbeddable.java) | Modelo de persistencia | Fila de `order_items` (`@ElementCollection`). |
 | [`SpringDataOrderRepository`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/SpringDataOrderRepository.java) | Herramienta del adaptador | `JpaRepository` de Spring Data. ⚠️ **No** es el puerto y nunca se inyecta en un servicio. |
 | [`OrderJpaMapper`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/jpa/OrderJpaMapper.java) | Mapper | `Order` ⇄ `OrderJpaEntity`: la "aduana" entre dominio y base de datos. |
-| [`InMemoryOrderRepositoryAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/persistence/inmemory/InMemoryOrderRepositoryAdapter.java) | Adaptador alternativo | **Implementa el mismo puerto** con un `Map`. Perfil `inmemory` y tests. |
 | [`LoggingOrderNotificationAdapter`](src/main/java/com/example/orders/infrastructure/adapter/out/notification/LoggingOrderNotificationAdapter.java) | Adaptador de notificación | **Implementa** `OrderNotificationPort` escribiendo en el log (simula un email). |
+
+> **🤔 ¿Por qué los `Response` están en `in` si son una salida?**
+>
+> Porque `in`/`out` **no** indica hacia dónde van los datos. Indica **quién inicia la conversación**:
+>
+> - `adapter/in` (primario, *driving*): el mundo exterior **llama al núcleo**. Un cliente HTTP llama a `OrderController`, que llama a `CreateOrderUseCase`.
+> - `adapter/out` (secundario, *driven*): el núcleo **llama al mundo exterior**. `CreateOrderService` llama a `OrderRepositoryPort`, que implementa `OrderJpaAdapter`.
+>
+> Cada adaptador traduce **en los dos sentidos**. `OrderController` convierte `CreateOrderRequest` → `CreateOrderCommand` a la ida y `Order` → `OrderResponse` a la vuelta: es una sola petición HTTP con su respuesta. Lo mismo pasa con `OrderJpaAdapter`: `save` envía datos a la base de datos y `findById` los trae de vuelta. Si clasificáramos por la dirección de los datos, `OrderJpaMapper.toDomain` tendría que ir a `in`, y partiríamos el adaptador JPA en dos.
+>
+> Además, si `OrderResponse` estuviera en `out`, el controller tendría que importarlo desde `adapter.out` y fallaría la regla `driving_adapters_do_not_know_driven_adapters` de [`HexagonalArchitectureTest`](src/test/java/com/example/orders/architecture/HexagonalArchitectureTest.java) (ver la [sección 10](#10--tests-la-arquitectura-se-vigila-sola)).
+>
+> **Regla práctica:** un DTO pertenece al **adaptador que lo usa**. `CreateOrderRequest` y `OrderResponse` son el contrato de la API REST y viven en `in/web/dto`. `OrderJpaEntity` es el modelo de la base de datos y vive en `out/persistence/jpa`.
 
 **Configuración y arranque:**
 
@@ -515,7 +519,6 @@ Un adaptador secundario solo traduce y delega:
 
 ```java
 @Component
-@Profile("!inmemory")
 public class OrderJpaAdapter implements OrderRepositoryPort {
 
     private final SpringDataOrderRepository repository;
@@ -598,11 +601,10 @@ Cada capa se prueba de la forma más barata posible. Esa es una de las grandes v
 | Capa | Test | Cómo | Velocidad |
 |---|---|---|---|
 | 🔵 Dominio | `OrderTest`, `OrderItemTest`, `MoneyTest` | JUnit puro. Sin Spring, sin mocks | ⚡ milisegundos |
-| 🟢 Aplicación | `CreateOrderServiceTest`, `GetOrderServiceTest`, `ConfirmOrderServiceTest`, `CancelOrderServiceTest` | Puertos conectados a `InMemoryOrderRepositoryAdapter` y a un `FakeOrderNotificationAdapter`. Sin Mockito | ⚡ milisegundos |
+| 🟢 Aplicación | `CreateOrderServiceTest`, `GetOrderServiceTest`, `ConfirmOrderServiceTest`, `CancelOrderServiceTest` | JUnit puro. Los puertos de salida se conectan a adaptadores falsos (`FakeOrderRepositoryAdapter`, `FakeOrderNotificationAdapter`) | ⚡ milisegundos |
 | ⚪ Adaptador REST | `OrderControllerTest` | `@WebMvcTest` + `@MockitoBean` de los puertos de entrada | 🚀 segundos |
 | ⚪ Adaptador JPA | `OrderJpaAdapterTest` | `@DataJpaTest` contra H2 real | 🚀 segundos |
 | 🔗 Punta a punta | `OrderFlowIntegrationTest`, `UseCaseTransactionIntegrationTest` | `@SpringBootTest` con todas las capas | 🐢 segundos |
-| 🔌 Intercambio de adaptadores | `InMemoryProfileIntegrationTest` | Perfil `inmemory`: los mismos casos de uso con otro adaptador | 🐢 segundos |
 | 🛡️ Arquitectura | `HexagonalArchitectureTest` | **ArchUnit**: 10 reglas | ⚡ ~1 s |
 
 ### 🛡️ El guardián: `HexagonalArchitectureTest`
@@ -633,7 +635,7 @@ Class <com.example.orders.domain.model.BadIdea> is annotated with <jakarta.persi
 
 ## 11. 🔀 Del híbrido al núcleo puro: el diff
 
-Este repositorio tiene **dos ramas** que compilan y pasan los mismos 47 tests:
+Este repositorio tiene **dos ramas** que compilan y pasan los mismos 46 tests:
 
 | Rama | Estilo | Spring en la capa de aplicación |
 |---|---|---|
@@ -732,7 +734,7 @@ flowchart LR
 3. **Servicio:** crea `application/service/ShipOrderService` copiando el patrón de `ConfirmOrderService`: cargar → `order.ship()` → guardar → avisar.
 4. **Puerto de salida:** añade `notifyOrderShipped(Order)` a `OrderNotificationPort`. El compilador te obligará a implementarlo en `LoggingOrderNotificationAdapter` (y en el fake de los tests).
 5. **Adaptador REST:** en `OrderController` añade `POST /api/orders/{id}/ship` que llame a `ShipOrderUseCase`. `GlobalExceptionHandler` ya traduce los errores.
-6. **Tests:** `ShipOrderServiceTest` con el adaptador en memoria, un caso en `OrderControllerTest` y ejecuta `./mvnw verify`. ArchUnit confirmará que respetaste las capas.
+6. **Tests:** `ShipOrderServiceTest` (con un fake del puerto o con Mockito), un caso en `OrderControllerTest` y ejecuta `./mvnw verify`. ArchUnit confirmará que respetaste las capas.
 
 > ✅ Si en el paso 1 tuviste que tocar algo de Spring, JPA o HTTP… vuelve a empezar 😉
 
@@ -817,7 +819,7 @@ flowchart TD
 | **Caso de uso** | Una acción que el sistema ofrece (`ConfirmOrderUseCase`). Orquesta el dominio. |
 | **Puerto** | Interfaz que define el núcleo para hablar con el exterior. **De entrada:** lo que ofrece. **De salida:** lo que necesita. |
 | **Adaptador** | Implementación concreta que conecta un puerto con una tecnología. **Primario (driving):** invoca el núcleo. **Secundario (driven):** el núcleo lo invoca a través de un puerto. |
-| **Driving / Driven** | *Driving* = el que "conduce" la aplicación (lado izquierdo). *Driven* = lo que la aplicación "conduce" (lado derecho). |
+| **Driving / Driven** | *Driving* = el que "conduce" la aplicación (lado izquierdo, `adapter/in`). *Driven* = lo que la aplicación "conduce" (lado derecho, `adapter/out`). Depende de **quién inicia la llamada**, no de hacia dónde van los datos: por eso `OrderResponse` está en `in`. |
 | **Command** | Objeto de entrada de un caso de uso, independiente del transporte (`CreateOrderCommand`). |
 | **DTO** | Objeto de transferencia del adaptador (JSON de la API). No entra al núcleo. |
 | **Mapper** | Traduce entre modelos de distintas capas (`OrderWebMapper`, `OrderJpaMapper`). |
@@ -901,5 +903,7 @@ mindmap
 - [ArchUnit](https://www.archunit.org/): tests de arquitectura para Java.
 
 ---
+
+📄 **Licencia:** [MIT](LICENSE). Puedes usarlo, copiarlo y adaptarlo libremente, también en proyectos comerciales.
 
 <p align="center"><b>¿Te sirvió? Úsalo como base, rompe cosas a propósito y deja que ArchUnit te avise. 🛡️</b></p>

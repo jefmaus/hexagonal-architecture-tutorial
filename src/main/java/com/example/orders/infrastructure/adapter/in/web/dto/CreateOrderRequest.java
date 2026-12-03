@@ -17,5 +17,5 @@ import java.util.List;
  */
 public record CreateOrderRequest(
         @NotBlank String customerId,
-        @NotEmpty @Valid List<OrderItemRequest> items) {
+        @NotEmpty List<@Valid OrderItemRequest> items) {
 }

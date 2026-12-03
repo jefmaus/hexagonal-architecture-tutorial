@@ -23,8 +23,8 @@ import java.util.Optional;
  * </pre>
  *
  * <p>La flecha de dependencia del código apunta HACIA DENTRO aunque el flujo de datos vaya
- * hacia fuera (hacia la base de datos). Implementaciones en este proyecto:
- * {@code OrderJpaAdapter} (H2/JPA) e {@code InMemoryOrderRepositoryAdapter} (perfil "inmemory").</p>
+ * hacia fuera (hacia la base de datos). Implementación en este proyecto:
+ * {@code OrderJpaAdapter} (H2/JPA).</p>
  */
 public interface OrderRepositoryPort {
 

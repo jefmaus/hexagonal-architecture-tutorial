@@ -90,8 +90,6 @@
   <text x="1400" y="468" text-anchor="end" class="cls-sm">OrderItemEmbeddable</text>
   <text x="1400" y="488" text-anchor="end" class="cls-sm">SpringDataOrderRepository</text>
   <text x="1400" y="508" text-anchor="end" class="cls-sm">OrderJpaMapper</text>
-  <text x="1400" y="540" text-anchor="end" class="pkg" fill="#6D28D9">…/persistence/inmemory</text>
-  <text x="1400" y="562" text-anchor="end" class="cls-sm">InMemoryOrderRepositoryAdapter</text>
   <text x="1400" y="588" text-anchor="end" class="pkg" fill="#6D28D9">adapter/out/notification</text>
   <text x="1400" y="610" text-anchor="end" class="cls-sm">LoggingOrderNotificationAdapter</text>
   <text x="1400" y="634" text-anchor="end" font-size="11" class="muted">implementan los puertos de salida</text>
@@ -108,7 +106,6 @@
 
   <!-- ═════ INFRAESTRUCTURA (abajo) ═════ -->
   <text x="740" y="826" text-anchor="middle" font-size="12.5" fill="#334155">Tecnología intercambiable: cambia H2 por PostgreSQL o el log por emails → el núcleo no se toca</text>
-  <text x="740" y="850" text-anchor="middle" font-size="12" class="muted">Perfil 'inmemory': InMemoryOrderRepositoryAdapter sustituye a OrderJpaAdapter sin cambiar una línea del núcleo</text>
 
   <!-- Leyenda -->
   <g font-size="12.5" class="ink">

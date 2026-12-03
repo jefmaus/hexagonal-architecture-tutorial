@@ -7,10 +7,10 @@ import com.example.orders.domain.model.Order;
 import com.example.orders.domain.model.OrderId;
 import com.example.orders.domain.model.OrderItem;
 import com.example.orders.domain.model.OrderStatus;
-import com.example.orders.infrastructure.adapter.out.persistence.inmemory.InMemoryOrderRepositoryAdapter;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -18,7 +18,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ConfirmOrderServiceTest {
 
-    private final InMemoryOrderRepositoryAdapter orderRepository = new InMemoryOrderRepositoryAdapter();
+    private static final Instant NOW = Instant.parse("2026-01-01T10:00:00Z");
+
+    private final FakeOrderRepositoryAdapter orderRepository = new FakeOrderRepositoryAdapter();
     private final FakeOrderNotificationAdapter notifications = new FakeOrderNotificationAdapter();
     private final ConfirmOrderService confirmOrderService = new ConfirmOrderService(orderRepository, notifications);
 
@@ -48,6 +50,7 @@ class ConfirmOrderServiceTest {
     void doesNotNotifyWhenDomainRejects() {
         Order order = storedPendingOrder();
         order.cancel();
+        orderRepository.save(order);
 
         assertThatThrownBy(() -> confirmOrderService.confirmOrder(order.id()))
                 .isInstanceOf(InvalidOrderStateException.class);
@@ -56,6 +59,6 @@ class ConfirmOrderServiceTest {
 
     private Order storedPendingOrder() {
         return orderRepository.save(Order.create("customer-1",
-                List.of(new OrderItem("SKU-1", "Teclado", 1, Money.of("10")))));
+                List.of(new OrderItem("SKU-1", "Teclado", 1, Money.of("10"))), NOW));
     }
 }

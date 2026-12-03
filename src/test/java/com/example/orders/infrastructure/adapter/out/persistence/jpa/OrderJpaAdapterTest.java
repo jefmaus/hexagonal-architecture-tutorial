@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 
+import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
@@ -36,7 +37,7 @@ class OrderJpaAdapterTest {
     void savesAndRestoresAggregate() {
         Order order = Order.create("customer-1", List.of(
                 new OrderItem("SKU-1", "Teclado", 2, Money.of("10.00")),
-                new OrderItem("SKU-2", "Monitor", 1, Money.of("150.50"))));
+                new OrderItem("SKU-2", "Monitor", 1, Money.of("150.50"))), Instant.now());
 
         adapter.save(order);
         flushAndClear();
@@ -54,7 +55,7 @@ class OrderJpaAdapterTest {
     @DisplayName("Persiste los cambios de estado")
     void persistsStatusChanges() {
         Order order = adapter.save(Order.create("customer-1",
-                List.of(new OrderItem("SKU-1", "Teclado", 1, Money.of("10")))));
+                List.of(new OrderItem("SKU-1", "Teclado", 1, Money.of("10"))), Instant.now()));
         flushAndClear();
 
         order.confirm();
@@ -68,8 +69,8 @@ class OrderJpaAdapterTest {
     @Test
     @DisplayName("findAll devuelve todas las órdenes")
     void findsAll() {
-        adapter.save(Order.create("customer-1", List.of(new OrderItem("SKU-1", "Teclado", 1, Money.of("10")))));
-        adapter.save(Order.create("customer-2", List.of(new OrderItem("SKU-2", "Monitor", 1, Money.of("99")))));
+        adapter.save(Order.create("customer-1", List.of(new OrderItem("SKU-1", "Teclado", 1, Money.of("10"))), Instant.now()));
+        adapter.save(Order.create("customer-2", List.of(new OrderItem("SKU-2", "Monitor", 1, Money.of("99"))), Instant.now()));
         flushAndClear();
 
         assertThat(adapter.findAll()).extracting(Order::customerId)

@@ -5,7 +5,6 @@ import com.example.orders.domain.exception.DomainException;
 import com.example.orders.domain.model.Money;
 import com.example.orders.domain.model.Order;
 import com.example.orders.domain.model.OrderStatus;
-import com.example.orders.infrastructure.adapter.out.persistence.inmemory.InMemoryOrderRepositoryAdapter;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -16,12 +15,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Tests de la capa de APLICACIÓN: el caso de uso se prueba conectándole adaptadores en memoria
+ * Tests de la capa de APLICACIÓN: el caso de uso se prueba conectando adaptadores falsos
  * a sus puertos de salida. Sin Spring y sin base de datos: así de fácil lo ponen los puertos.
  */
 class CreateOrderServiceTest {
 
-    private final InMemoryOrderRepositoryAdapter orderRepository = new InMemoryOrderRepositoryAdapter();
+    private final FakeOrderRepositoryAdapter orderRepository = new FakeOrderRepositoryAdapter();
     private final CreateOrderService createOrderService = new CreateOrderService(orderRepository);
 
     @Test

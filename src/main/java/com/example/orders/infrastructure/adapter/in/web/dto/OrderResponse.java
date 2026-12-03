@@ -12,6 +12,10 @@ import java.util.List;
  * <p>¿Por qué no devolver el {@code Order} del dominio directamente? Porque el contrato de la API
  * (lo que ven tus clientes) y el modelo de negocio deben poder evolucionar por separado.
  * Renombrar un método del dominio no debería romper a los consumidores de la API.</p>
+ *
+ * <p>¿Por qué está en {@code adapter.in} si es una salida? Porque pertenece al adaptador PRIMARIO REST,
+ * el mismo que recibe {@link CreateOrderRequest}: {@code in}/{@code out} indica quién inicia la llamada
+ * (el cliente HTTP llama al núcleo), no hacia dónde van los datos.</p>
  */
 public record OrderResponse(
         String id,
