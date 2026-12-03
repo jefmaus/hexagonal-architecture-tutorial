@@ -25,7 +25,8 @@ import java.util.List;
  * </ol>
  *
  * <p>Depende de {@link OrderRepositoryPort} (una interfaz), nunca de JPA. Spring inyecta la
- * implementación que haya disponible (JPA o en memoria) sin que esta clase se entere.</p>
+ * implementación que haya disponible ({@code OrderJpaAdapter}; en los tests, un adaptador falso)
+ * sin que esta clase se entere.</p>
  */
 @Service
 @Transactional
