@@ -3,8 +3,9 @@
 ![Java](https://img.shields.io/badge/Java-21%2B-007396?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.2-6DB33F?logo=springboot&logoColor=white)
 ![Arquitectura](https://img.shields.io/badge/Arquitectura-Hexagonal%20%C2%B7%20Ports%20%26%20Adapters-2563EB)
-![Tests](https://img.shields.io/badge/tests-47%20en%20verde-16A34A)
+![Tests](https://img.shields.io/badge/tests-46%20en%20verde-16A34A)
 ![ArchUnit](https://img.shields.io/badge/ArchUnit-guardi%C3%A1n%20de%20capas-F59E0B)
+![Licencia](https://img.shields.io/badge/licencia-MIT-64748B)
 
 > **Aprende arquitectura hexagonal en una tarde, con un proyecto real que compila, se ejecuta y se prueba solo.**
 > Cada clase del código dice en qué capa vive, qué papel cumple y de qué puede depender.
@@ -81,7 +82,7 @@ Esta regla vive en el dominio, en `OrderStatus.canTransitionTo`. El ejercicio de
 - [x] Qué es el **dominio** y por qué no debe saber nada de Spring, JPA ni HTTP.
 - [x] Qué es un **puerto** (de entrada y de salida) y qué es un **adaptador** (primario y secundario).
 - [x] Cómo se **invierte la dependencia** para que la base de datos dependa del negocio, y no al revés.
-- [x] Cómo **cambiar un adaptador por otro** (JPA ⇄ memoria) sin tocar una línea del núcleo.
+- [x] Cómo **cambiar un adaptador por otro** (JPA en la app ⇄ un adaptador falso en los tests) sin tocar una línea del núcleo.
 - [x] Cómo **probar** cada capa por separado y cómo **blindar** la arquitectura con ArchUnit.
 - [x] **Cuándo merece la pena** y cuándo es matar moscas a cañonazos.
 
@@ -97,7 +98,7 @@ Esta regla vive en el dominio, en `OrderStatus.canTransitionTo`. El ejercicio de
 ./mvnw spring-boot:run
 ```
 
-En Windows (CMD/PowerShell) usa `mvnw.cmd spring-boot:run`. Al arrancar, el adaptador de consola `DemoDataLoader` crea 2 órdenes de ejemplo.
+En Windows usa `mvnw.cmd spring-boot:run` en CMD o `.\mvnw.cmd spring-boot:run` en PowerShell. Al arrancar, el adaptador de consola `DemoDataLoader` crea 2 órdenes de ejemplo.
 
 | Qué | Dónde |
 |---|---|
@@ -105,6 +106,7 @@ En Windows (CMD/PowerShell) usa `mvnw.cmd spring-boot:run`. Al arrancar, el adap
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 | Consola H2 | http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:ordersdb`, usuario `sa`, sin contraseña) |
 | Peticiones listas para usar | [`requests.http`](requests.http) (IntelliJ o VS Code REST Client) |
+| Colección de Postman | [`postman/hexagonal-orders.postman_collection.json`](postman/hexagonal-orders.postman_collection.json) (impórtala y ejecuta primero "Crear orden") |
 
 Prueba rápida con `curl`:
 
@@ -220,7 +222,7 @@ De dentro hacia fuera:
 |---|---|---|---|
 | 🔵 **Dominio** | `domain` | Entidades, Value Objects, reglas de negocio, excepciones de negocio | **Nada** (solo Java) |
 | 🟢 **Aplicación** | `application` | Casos de uso (servicios) y **puertos**: interfaces de entrada y de salida | Dominio |
-| ⚪ **Infraestructura** | `infrastructure` | **Adaptadores**: REST, consola, JPA, memoria, notificaciones; configuración | Aplicación y dominio |
+| ⚪ **Infraestructura** | `infrastructure` | **Adaptadores**: REST, consola, JPA, notificaciones; configuración | Aplicación y dominio |
 
 **Los dos lados del hexágono:**
 
@@ -315,7 +317,7 @@ flowchart LR
     PIN -. implementados por .-> SRV
     SRV -- usa --> DOM
     SRV -- usa --> P1 & P2
-    P1 -. implementado por .-> JPA & MEM
+    P1 -. implementado por .-> JPA
     P2 -. implementado por .-> LOG
 ```
 
@@ -430,8 +432,8 @@ Responde a **qué sabe hacer el sistema**. **Orquesta** el dominio, pero no deci
 
 | Clase | Tipo | Responsabilidad | Implementaciones |
 |---|---|---|---|
-| [`OrderRepositoryPort`](src/main/java/com/example/orders/application/port/out/OrderRepositoryPort.java) | Puerto de salida | `save`, `findById`, `findAll`, en lenguaje del dominio | `OrderJpaAdapter` |
-| [`OrderNotificationPort`](src/main/java/com/example/orders/application/port/out/OrderNotificationPort.java) | Puerto de salida | Avisar al cliente de confirmaciones y cancelaciones | `LoggingOrderNotificationAdapter` |
+| [`OrderRepositoryPort`](src/main/java/com/example/orders/application/port/out/OrderRepositoryPort.java) | Puerto de salida | `save`, `findById`, `findAll`, en lenguaje del dominio | `OrderJpaAdapter` (en los tests: `FakeOrderRepositoryAdapter`) |
+| [`OrderNotificationPort`](src/main/java/com/example/orders/application/port/out/OrderNotificationPort.java) | Puerto de salida | Avisar al cliente de confirmaciones y cancelaciones | `LoggingOrderNotificationAdapter` (en los tests: `FakeOrderNotificationAdapter`) |
 
 **Servicios (`application.service`)**: implementan los puertos de entrada.
 
@@ -599,6 +601,7 @@ Cada capa se prueba de la forma más barata posible. Esa es una de las grandes v
 | Capa | Test | Cómo | Velocidad |
 |---|---|---|---|
 | 🔵 Dominio | `OrderTest`, `OrderItemTest`, `MoneyTest` | JUnit puro. Sin Spring, sin mocks | ⚡ milisegundos |
+| 🟢 Aplicación | `CreateOrderServiceTest`, `GetOrderServiceTest`, `ConfirmOrderServiceTest`, `CancelOrderServiceTest` | JUnit puro. Los puertos de salida se conectan a adaptadores falsos (`FakeOrderRepositoryAdapter`, `FakeOrderNotificationAdapter`) | ⚡ milisegundos |
 | ⚪ Adaptador REST | `OrderControllerTest` | `@WebMvcTest` + `@MockitoBean` de los puertos de entrada | 🚀 segundos |
 | ⚪ Adaptador JPA | `OrderJpaAdapterTest` | `@DataJpaTest` contra H2 real | 🚀 segundos |
 | 🔗 Punta a punta | `OrderFlowIntegrationTest`, `UseCaseTransactionIntegrationTest` | `@SpringBootTest` con todas las capas | 🐢 segundos |
@@ -632,7 +635,7 @@ Class <com.example.orders.domain.model.BadIdea> is annotated with <jakarta.persi
 
 ## 11. 🔀 Del híbrido al núcleo puro: el diff
 
-Este repositorio tiene **dos ramas** que compilan y pasan los mismos 47 tests:
+Este repositorio tiene **dos ramas** que compilan y pasan los mismos 46 tests:
 
 | Rama | Estilo | Spring en la capa de aplicación |
 |---|---|---|
@@ -900,5 +903,7 @@ mindmap
 - [ArchUnit](https://www.archunit.org/): tests de arquitectura para Java.
 
 ---
+
+📄 **Licencia:** [MIT](LICENSE). Puedes usarlo, copiarlo y adaptarlo libremente, también en proyectos comerciales.
 
 <p align="center"><b>¿Te sirvió? Úsalo como base, rompe cosas a propósito y deja que ArchUnit te avise. 🛡️</b></p>

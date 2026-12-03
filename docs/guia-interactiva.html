@@ -504,8 +504,8 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
   <div>
     <p class="label">Guía interactiva · Arquitectura Hexagonal · Puertos y Adaptadores</p>
     <h1>El negocio en el <em class="e-dom">centro</em>. La tecnología, <em class="e-port">enchufada</em> por fuera.</h1>
-    <p class="lead">La arquitectura explicada con una API real de gestión de órdenes en Spring Boot: 36 clases, 47 tests y un guardián de arquitectura. Toca, cambia piezas y sigue una petición de punta a punta.</p>
-    <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot 4.1.2</span><span class="tag">H2 + JPA</span><span class="tag">ArchUnit 1.5</span><span class="tag">47 tests</span></div>
+    <p class="lead">La arquitectura explicada con una API real de gestión de órdenes en Spring Boot: 35 clases, 46 tests y un guardián de arquitectura. Toca, cambia piezas y sigue una petición de punta a punta.</p>
+    <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot 4.1.2</span><span class="tag">H2 + JPA</span><span class="tag">ArchUnit 1.5</span><span class="tag">46 tests</span></div>
     <div class="cta"><a class="btn primary" href="#ideas">Empezar por la idea</a><a class="btn" href="#peticion">Seguir una petición</a></div>
   </div>
 
@@ -549,6 +549,13 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
         <div class="seg" role="radiogroup" aria-labelledby="lbl-left">
           <button type="button" role="radio" aria-checked="true" data-left="rest"><b>REST · HTTP</b><small>OrderController</small></button>
           <button type="button" role="radio" aria-checked="false" data-left="cli"><b>Consola</b><small>DemoDataLoader</small></button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="label" id="lbl-right">Dónde se guarda · adaptador secundario</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-right">
+          <button type="button" role="radio" aria-checked="true" data-right="jpa"><b>JPA · H2</b><small>OrderJpaAdapter</small></button>
+          <button type="button" role="radio" aria-checked="false" data-right="fake"><b>Map (tests)</b><small>FakeOrderRepositoryAdapter</small></button>
         </div>
       </div>
     </div>
@@ -601,7 +608,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
         <div class="row" role="row"><span role="cell">El portátil</span><span class="arr" aria-hidden="true">→</span><span role="cell">El núcleo: <code>domain/</code> + <code>application/</code></span></div>
         <div class="row" role="row"><span role="cell">El puerto USB (una especificación)</span><span class="arr" aria-hidden="true">→</span><span role="cell">Los puertos: <code>OrderRepositoryPort</code>, <code>OrderNotificationPort</code></span></div>
         <div class="row" role="row"><span role="cell">Ratón, teclado, disco</span><span class="arr" aria-hidden="true">→</span><span role="cell">Los adaptadores: <code>OrderJpaAdapter</code>, <code>LoggingOrderNotificationAdapter</code></span></div>
-        <div class="row" role="row"><span role="cell">El dispositivo de prueba de la fábrica</span><span class="arr" aria-hidden="true">→</span><span role="cell"><code>FakeOrderNotificationAdapter</code> en los tests</span></div>
+        <div class="row" role="row"><span role="cell">El dispositivo de prueba de la fábrica</span><span class="arr" aria-hidden="true">→</span><span role="cell"><code>FakeOrderRepositoryAdapter</code> y <code>FakeOrderNotificationAdapter</code> en los tests</span></div>
       </div>
     </div>
   </div></div>
@@ -898,7 +905,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
     <div class="sec-head">
       <span class="sheet-no">Lámina 07 / 10</span>
       <h2>Híbrido o núcleo puro</h2>
-      <p class="sec-lead">El repositorio tiene dos ramas que pasan los mismos 47 tests. Compara qué cambia y decide qué te compensa.</p>
+      <p class="sec-lead">El repositorio tiene dos ramas que pasan los mismos 46 tests. Compara qué cambia y decide qué te compensa.</p>
     </div>
     <div class="seg" role="radiogroup" aria-label="Versión" style="max-width:560px">
       <button type="button" role="radio" aria-checked="true" data-hp="hyb"><b>Híbrido</b><small>rama main</small></button>
@@ -1013,7 +1020,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
           <div class="cmd"><code>./mvnw spring-boot:run</code><button type="button" data-copy="./mvnw spring-boot:run">Copiar</button></div>
           <p class="cmd-cap">Arranca con H2 y datos de ejemplo.</p>
           <div class="cmd"><code>./mvnw verify</code><button type="button" data-copy="./mvnw verify">Copiar</button></div>
-          <p class="cmd-cap">47 tests, ArchUnit incluido.</p>
+          <p class="cmd-cap">46 tests, ArchUnit incluido.</p>
           <div class="cmd"><code>git diff main nucleo-puro</code><button type="button" data-copy="git diff main nucleo-puro">Copiar</button></div>
           <p class="cmd-cap">Del híbrido al núcleo puro.</p>
         </div>
@@ -1153,7 +1160,8 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
       cli: { t1: 'Consola', t2: 'DemoDataLoader', log: 'DemoDataLoader.run()  →  CreateOrderUseCase.createOrder(command)', how: 'Entrada: CommandLineRunner al arrancar (app.demo-data.enabled=true). Usa el MISMO puerto que el controller.' }
     };
     var RIGHT = {
-      jpa: { t1: 'JPA · H2', t2: 'OrderJpaAdapter', log: '[PERSISTENCIA] Adaptador activo para OrderRepositoryPort: JPA (base de datos)', how: 'Salida: ./mvnw spring-boot:run' }
+      jpa: { t1: 'JPA · H2', t2: 'OrderJpaAdapter', log: '[PERSISTENCIA] Adaptador activo para OrderRepositoryPort: JPA (base de datos)', how: 'Salida: ./mvnw spring-boot:run' },
+      fake: { t1: 'Map (tests)', t2: 'FakeOrder…Adapter', log: 'FakeOrderRepositoryAdapter.save(order)  →  Map en memoria, sin Spring ni base de datos', how: 'Salida: ./mvnw test -Dtest=CreateOrderServiceTest (el servicio se crea con new y recibe el adaptador falso).' }
     };
     var st = { left: 'rest', right: 'jpa', n: 0 };
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1182,6 +1190,12 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
       b.addEventListener('click', function () {
         $$('[data-left]').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
         swap('left', b.getAttribute('data-left'));
+      });
+    });
+    $$('[data-right]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('[data-right]').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
+        swap('right', b.getAttribute('data-right'));
       });
     });
     readout();
@@ -1441,7 +1455,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
         D('infrastructure', [
           D('adapter/in/web', [
             F('OrderController.java', 'drv', 'Adaptador primario REST', 'Cinco endpoints en <code>/api/orders</code>. Traduce HTTP ⇄ puertos de entrada y no contiene reglas de negocio.', 'OrderControllerTest.java'),
-            F('GlobalExceptionHandler.java', 'drv', 'Parte del adaptador REST', 'Traduce excepciones del dominio a <code>ProblemDetail</code> (RFC 9457): 404, 409, 422 y 400 de validación.', 'OrderControllerTest.java'),
+            F('GlobalExceptionHandler.java', 'drv', 'Parte del adaptador REST', 'Traduce excepciones del dominio a <code>ProblemDetail</code> (RFC 9457): 404, 409, 422, 400 de validación y un 500 genérico para errores inesperados. Registra los errores en <code>logs/orders.log</code>.', 'OrderControllerTest.java'),
             D('dto', [
               F('CreateOrderRequest.java', 'drv', 'DTO de entrada', 'Cuerpo JSON de <code>POST /api/orders</code> con <code>@NotBlank</code>, <code>@NotEmpty</code> y <code>@Valid</code>. Nunca entra al núcleo.', 'OrderControllerTest.java'),
               F('OrderItemRequest.java', 'drv', 'DTO de entrada', 'Cada ítem del JSON, con <code>@Positive</code> en cantidad y precio.', 'OrderControllerTest.java'),
@@ -1481,9 +1495,14 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
           F('OrderItemTest.java', 'test', 'Test de dominio', '3 tests: subtotal y validaciones de cantidad y precio.', null)
         ]),
         D('application/service', [
+          F('CreateOrderServiceTest.java', 'test', 'Test de aplicación', '2 tests en JUnit puro: crea y guarda la orden, y no guarda nada si el dominio la rechaza.', null),
+          F('GetOrderServiceTest.java', 'test', 'Test de aplicación', '2 tests: devuelve la orden si existe y lanza <code>OrderNotFoundException</code> si no.', null),
+          F('ConfirmOrderServiceTest.java', 'test', 'Test de aplicación', '3 tests: confirma, guarda y avisa; y no avisa a nadie si la orden no existe o el dominio rechaza la transición.', null),
+          F('CancelOrderServiceTest.java', 'test', 'Test de aplicación', '2 tests: cancela y avisa; una orden cancelada no se puede cancelar otra vez.', null),
+          F('FakeOrderRepositoryAdapter.java', 'test', 'Adaptador falso', 'Implementa <code>OrderRepositoryPort</code> con un <code>Map</code> en memoria. Los servicios se prueban sin Spring ni base de datos.', null),
           F('FakeOrderNotificationAdapter.java', 'test', 'Adaptador falso', 'Implementa <code>OrderNotificationPort</code> guardando los avisos en una lista. Es el «dispositivo de prueba» de la analogía USB.', null)
         ]),
-        D('infrastructure/adapter/in/web', [F('OrderControllerTest.java', 'test', 'Test del adaptador REST', '<code>@WebMvcTest</code> con <code>@MockitoBean</code> de los 4 puertos de entrada. 5 tests: creación, validación y traducción de errores a HTTP.', null)]),
+        D('infrastructure/adapter/in/web', [F('OrderControllerTest.java', 'test', 'Test del adaptador REST', '<code>@WebMvcTest</code> con <code>@MockitoBean</code> de los 4 puertos de entrada. 6 tests: creación, validación y traducción de errores a HTTP (404, 409, 422 y 500).', null)]),
         D('infrastructure/adapter/out/persistence/jpa', [F('OrderJpaAdapterTest.java', 'test', 'Test del adaptador JPA', '<code>@DataJpaTest</code> contra H2 real: guarda, limpia la caché y vuelve a leer.', null)]),
         F('OrderFlowIntegrationTest.java', 'test', 'Test de punta a punta', '<code>@SpringBootTest</code> con MockMvc: crear, confirmar y cancelar por HTTP con todas las capas.', null),
         F('UseCaseTransactionIntegrationTest.java', 'test', 'Test de transacción', 'Si la notificación falla después de guardar, la confirmación se deshace. Pasa igual en <code>main</code> y en <code>nucleo-puro</code>.', null)
@@ -1498,7 +1517,11 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
       ]),
       F('pom.xml', 'infra', 'Build Maven', 'Spring Boot 4.1.2, Java 21, springdoc 3.2.0 y ArchUnit 1.5.1. El dominio no usa ninguna de estas dependencias.', null),
       F('README.md', 'doc', 'Documentación', 'La guía completa en 18 secciones, con diagramas Mermaid y SVG.', null),
-      F('requests.http', 'doc', 'Peticiones de ejemplo', 'Listas para IntelliJ o VS Code REST Client.', null)
+      F('requests.http', 'doc', 'Peticiones de ejemplo', 'Listas para IntelliJ o VS Code REST Client.', null),
+      D('postman', [
+        F('hexagonal-orders.postman_collection.json', 'doc', 'Colección de Postman', 'Los 5 endpoints. «Crear orden» guarda el id en la variable <code>orderId</code> para las demás peticiones.', null)
+      ]),
+      F('LICENSE', 'doc', 'Licencia', 'MIT: puedes usar, copiar y adaptar el proyecto libremente.', null)
     ];
     var FILES = {}, BYNAME = {}, seq = 0;
     function build(nodes, prefix) {
