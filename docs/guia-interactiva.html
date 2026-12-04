@@ -512,7 +512,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
   <figure class="swap" aria-labelledby="swap-cap">
     <div class="swap-head">
       <span class="label" id="swap-cap">Pruébalo: cambia un enchufe</span>
-      <p>Elige quién llama y dónde se guarda.</p>
+      <p>Elige quién llama.</p>
     </div>
     <svg class="dg" viewBox="0 0 640 400" role="img" aria-label="Hexágono con un adaptador primario a la izquierda y uno secundario a la derecha">
       <polygon class="ring-infra" points="20,200 120,24 520,24 620,200 520,376 120,376"/>
@@ -549,13 +549,6 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
         <div class="seg" role="radiogroup" aria-labelledby="lbl-left">
           <button type="button" role="radio" aria-checked="true" data-left="rest"><b>REST · HTTP</b><small>OrderController</small></button>
           <button type="button" role="radio" aria-checked="false" data-left="cli"><b>Consola</b><small>DemoDataLoader</small></button>
-        </div>
-      </div>
-      <div class="ctl">
-        <span class="label" id="lbl-right">Dónde se guarda · adaptador secundario</span>
-        <div class="seg" role="radiogroup" aria-labelledby="lbl-right">
-          <button type="button" role="radio" aria-checked="true" data-right="jpa"><b>JPA · H2</b><small>OrderJpaAdapter</small></button>
-          <button type="button" role="radio" aria-checked="false" data-right="fake"><b>Map (tests)</b><small>FakeOrderRepositoryAdapter</small></button>
         </div>
       </div>
     </div>
@@ -1160,8 +1153,7 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
       cli: { t1: 'Consola', t2: 'DemoDataLoader', log: 'DemoDataLoader.run()  →  CreateOrderUseCase.createOrder(command)', how: 'Entrada: CommandLineRunner al arrancar (app.demo-data.enabled=true). Usa el MISMO puerto que el controller.' }
     };
     var RIGHT = {
-      jpa: { t1: 'JPA · H2', t2: 'OrderJpaAdapter', log: '[PERSISTENCIA] Adaptador activo para OrderRepositoryPort: JPA (base de datos)', how: 'Salida: ./mvnw spring-boot:run' },
-      fake: { t1: 'Map (tests)', t2: 'FakeOrder…Adapter', log: 'FakeOrderRepositoryAdapter.save(order)  →  Map en memoria, sin Spring ni base de datos', how: 'Salida: ./mvnw test -Dtest=CreateOrderServiceTest (el servicio se crea con new y recibe el adaptador falso).' }
+      jpa: { t1: 'JPA · H2', t2: 'OrderJpaAdapter', log: '[PERSISTENCIA] Adaptador activo para OrderRepositoryPort: JPA (base de datos)', how: 'Salida: ./mvnw spring-boot:run' }
     };
     var st = { left: 'rest', right: 'jpa', n: 0 };
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1190,12 +1182,6 @@ footer h2{font-size:1.3rem;margin-bottom:12px}
       b.addEventListener('click', function () {
         $$('[data-left]').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
         swap('left', b.getAttribute('data-left'));
-      });
-    });
-    $$('[data-right]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        $$('[data-right]').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
-        swap('right', b.getAttribute('data-right'));
       });
     });
     readout();
