@@ -11,9 +11,9 @@
     </parent>
 
     <groupId>com.example</groupId>
-    <artifactId>hexagonal-orders</artifactId>
+    <artifactId>hexagonal-architecture-tutorial</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>hexagonal-orders</name>
+    <name>hexagonal-architecture-tutorial</name>
     <description>Gestión de órdenes: ejemplo didáctico de Arquitectura Hexagonal (Puertos y Adaptadores) con Spring Boot</description>
 
     <properties>

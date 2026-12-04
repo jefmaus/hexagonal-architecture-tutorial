@@ -106,7 +106,7 @@ En Windows usa `mvnw.cmd spring-boot:run` en CMD o `.\mvnw.cmd spring-boot:run` 
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 | Consola H2 | http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:ordersdb`, usuario `sa`, sin contraseña) |
 | Peticiones listas para usar | [`requests.http`](requests.http) (IntelliJ o VS Code REST Client) |
-| Colección de Postman | [`postman/hexagonal-orders.postman_collection.json`](postman/hexagonal-orders.postman_collection.json) (impórtala y ejecuta primero "Crear orden") |
+| Colección de Postman | [`postman/hexagonal-architecture-tutorial.postman_collection.json`](postman/hexagonal-architecture-tutorial.postman_collection.json) (impórtala y ejecuta primero "Crear orden") |
 
 Prueba rápida con `curl`:
 
