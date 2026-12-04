@@ -1,7 +1,7 @@
 {
   "info": {
-    "_postman_id": "7c1e2a10-hexagonal-orders-0001",
-    "name": "Hexagonal Orders API",
+    "_postman_id": "7c1e2a10-hexagonal-architecture-tutorial-0001",
+    "name": "Hexagonal Architecture Tutorial API",
     "description": "Endpoints del OrderController (/api/orders). Ejecuta primero 'Crear orden': guarda el id en la variable orderId.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

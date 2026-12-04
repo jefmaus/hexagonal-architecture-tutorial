@@ -22,7 +22,7 @@
 
   <!-- Título -->
   <text x="740" y="46" text-anchor="middle" font-size="26" font-weight="700" class="ink">Diagrama extendido · cada clase del proyecto en su capa</text>
-  <text x="740" y="74" text-anchor="middle" font-size="14.5" class="muted">hexagonal-orders · paquete raíz <tspan class="mono">com.example.orders</tspan> · las dependencias apuntan siempre hacia el centro</text>
+  <text x="740" y="74" text-anchor="middle" font-size="14.5" class="muted">hexagonal-architecture-tutorial · paquete raíz <tspan class="mono">com.example.orders</tspan> · las dependencias apuntan siempre hacia el centro</text>
 
   <text x="24" y="122" font-size="13" class="tag" fill="#0891B2">LADO PRIMARIO · DRIVING</text>
   <text x="1456" y="122" text-anchor="end" font-size="13" class="tag" fill="#7C3AED">LADO SECUNDARIO · DRIVEN</text>

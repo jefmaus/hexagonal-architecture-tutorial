@@ -4,7 +4,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 spring:
   application:
-    name: hexagonal-orders
+    name: hexagonal-architecture-tutorial
 
   # Adaptador de persistencia JPA → H2 en memoria (cero instalación).
   # Para PostgreSQL bastaría cambiar url/usuario/driver: el núcleo no se entera.
